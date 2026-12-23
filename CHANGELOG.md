@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 🛠️ Fixed
 
 * **Images in exported posts**: Images uploaded to the local Ghost are now copied into the export and linked relatively. Previously they pointed at `localhost` and were broken for every visitor. Images that cannot be copied are listed in the export result.
+* **Links between posts**: Now point at the exported pages, and video thumbnails are copied like other images.
+* **Home page description**: Uses the blog's name instead of fixed product wording.
 * **Local addresses**: `?ref=localhost` is removed from outbound links, and `og:image` is always an absolute URL.
 * **Affiliate disclosure**: Shown only on posts that contain affiliate links.
 * **Excerpts**: Search results, RSS, and meta descriptions end on a whole word.

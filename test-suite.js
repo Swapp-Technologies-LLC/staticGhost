@@ -281,6 +281,15 @@ async function runVerificationTests() {
   console.assert(/word…$/.test(cleaned.excerpt) && cleaned.excerpt.length > 400, 'Excerpt should stay long for search and end on a whole word');
   console.assert(cleanup.assets.size === 3, 'Each Ghost image and size should be queued once');
 
+  const linkCleanup = new ExportCleanup({ ghostUrl: 'http://localhost:2368', slugs: ['other-post'] });
+  const linked = linkCleanup.cleanHtml('<a href="http://localhost:2368/other-post/?ref=localhost#part">1</a><a href="http://localhost:2368/">2</a><a href="http://localhost:2368/missing/">3</a>'
+    + '<video style="background: url(\'http://localhost:2368/content/images/thumb.jpg\') 50% 50%"></video>');
+  console.assert(linked.includes('href="other-post.html#part"'), 'Links between posts should point at the exported page');
+  console.assert(linked.includes('href="index.html"'), 'Links to the blog home should point at index.html');
+  console.assert(linked.includes('href="http://localhost:2368/missing/"'), 'Links to pages that are not exported must be left alone');
+  console.assert(/url\('content\/images\/thumb\.jpg'\)/.test(linked.replace(/&apos;|&#39;/g, "'")), 'Images in inline styles should become relative');
+  console.assert(linkCleanup.assets.has('content/images/thumb.jpg'), 'Images in inline styles should be copied');
+
   const cleanDir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'staticghost-'));
   const failed = await cleanup.downloadAssets(cleanDir, async (url) => (
     url.endsWith('hero.jpg') ? { ok: false, status: 404 } : { ok: true, arrayBuffer: async () => Buffer.from('img') }

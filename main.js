@@ -463,8 +463,9 @@ ipcMain.handle('export-static-site', async (event, config) => {
     }
 
     const fetcher = new GhostFetcher({ baseUrl: config.ghostUrl, apiKey: config.ghostApiKey });
-    const cleanup = new ExportCleanup({ ghostUrl: config.ghostUrl });
-    const posts = (await fetcher.fetchAllPosts()).map(post => cleanup.cleanPost(post));
+    const fetchedPosts = await fetcher.fetchAllPosts();
+    const cleanup = new ExportCleanup({ ghostUrl: config.ghostUrl, slugs: fetchedPosts.map(post => post.slug) });
+    const posts = fetchedPosts.map(post => cleanup.cleanPost(post));
     const missingImages = await cleanup.downloadAssets(outputDir);
 
     const ingestor = new DesignIngestor({
@@ -624,7 +625,7 @@ ipcMain.handle('export-static-site', async (event, config) => {
           });
         </script>
       `,
-      excerpt: 'Latest updates and product recommendations.',
+      excerpt: `Latest posts from ${config.siteTitle || 'this blog'}.`,
       published_at: new Date().toISOString()
     }, true);
 
