@@ -31,6 +31,7 @@ autoUpdater.autoDownload = false;
 autoUpdater.autoInstallOnAppQuit = false;
 
 const GhostFetcher = require('./lib/ghost-fetcher');
+const ExportCleanup = require('./lib/export-cleanup');
 const DesignIngestor = require('./lib/design-ingestor');
 const RssSitemapGenerator = require('./lib/rss-sitemap-generator');
 const PagefindIndexer = require('./lib/pagefind-indexer');
@@ -462,7 +463,9 @@ ipcMain.handle('export-static-site', async (event, config) => {
     }
 
     const fetcher = new GhostFetcher({ baseUrl: config.ghostUrl, apiKey: config.ghostApiKey });
-    const posts = await fetcher.fetchAllPosts();
+    const cleanup = new ExportCleanup({ ghostUrl: config.ghostUrl });
+    const posts = (await fetcher.fetchAllPosts()).map(post => cleanup.cleanPost(post));
+    const missingImages = await cleanup.downloadAssets(outputDir);
 
     const ingestor = new DesignIngestor({
       customLayoutHtml: config.customPostLayoutHtml || config.customLayoutHtml,
@@ -677,7 +680,8 @@ ipcMain.handle('export-static-site', async (event, config) => {
       success: true,
       exportDir: outputDir,
       postCount: posts.length,
-      message: `Exported ${posts.length} posts for '${config.siteTitle}'!`
+      missingImages,
+      message: `Exported ${posts.length} posts for '${config.siteTitle}'!${missingImages.length ? ` ${missingImages.length} image(s) could not be copied: ${missingImages.join(', ')}` : ''}`
     };
   } catch (err) {
     return { success: false, error: err.message };

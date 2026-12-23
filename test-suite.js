@@ -256,6 +256,46 @@ async function runVerificationTests() {
   console.assert(matchFileBrowserProfileName('filebrowser', profiles) === false, 'Must NOT match plain container name');
   console.log('✓ File Browser Session Timers & Startup Sweep Matcher verified!');
 
+  // Test 9: Posts exported from a local Ghost must work on another host
+  console.log('\n[Test 9] Export Clean-up...');
+  const ExportCleanup = require('./lib/export-cleanup');
+  const cleanup = new ExportCleanup({ ghostUrl: 'http://localhost:2368' });
+  const cleaned = cleanup.cleanPost({
+    title: 'Local Post',
+    slug: 'local-post',
+    feature_image: 'http://localhost:2368/content/images/2026/08/hero.jpg',
+    excerpt: 'word '.repeat(100).trim(),
+    html: '<img src="http://localhost:2368/content/images/a.jpg" srcset="http://localhost:2368/content/images/size/w600/a.jpg 600w, http://localhost:2368/content/images/a.jpg 1376w">'
+      + '<img src="https://127.0.0.1:54142/assets/images/b.png"><img src="https://site.com/c.jpg">'
+      + '<a href="https://site.com/?ref=localhost">1</a><a href="https://site.com/?ref=localhost&x=1#y">2</a><a href="https://site.com/?ref=partner">3</a>'
+      + "<pre><code>cost '$' and $&amp; and `http://localhost:2368`</code></pre>"
+  });
+  console.assert(cleaned.feature_image === 'content/images/2026/08/hero.jpg', 'Feature image should become relative');
+  console.assert(cleaned.html.includes('srcset="content/images/size/w600/a.jpg 600w, content/images/a.jpg 1376w"'), 'srcset should become relative');
+  console.assert(cleaned.html.includes('src="assets/images/b.png"'), 'Site assets previewed locally should become relative');
+  console.assert(cleaned.html.includes('src="https://site.com/c.jpg"'), 'Remote images must be left alone');
+  console.assert(cleaned.html.includes('href="https://site.com/"'), '?ref=localhost should be removed');
+  console.assert(/href="https:\/\/site\.com\/\?x=1#y"/.test(cleaned.html), 'Other query parameters should survive');
+  console.assert(cleaned.html.includes('ref=partner'), 'Real ref parameters must be left alone');
+  console.assert(cleaned.html.includes('`http://localhost:2368`'), 'Code samples must be left alone');
+  console.assert(/word…$/.test(cleaned.excerpt) && cleaned.excerpt.length > 400, 'Excerpt should stay long for search and end on a whole word');
+  console.assert(cleanup.assets.size === 3, 'Each Ghost image and size should be queued once');
+
+  const cleanDir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'staticghost-'));
+  const failed = await cleanup.downloadAssets(cleanDir, async (url) => (
+    url.endsWith('hero.jpg') ? { ok: false, status: 404 } : { ok: true, arrayBuffer: async () => Buffer.from('img') }
+  ));
+  console.assert(fs.existsSync(path.join(cleanDir, 'content/images/size/w600/a.jpg')), 'Images should be copied into the export');
+  console.assert(failed.length === 1 && failed[0].endsWith('hero.jpg'), 'Images that cannot be copied should be reported');
+  fs.rmSync(cleanDir, { recursive: true });
+
+  const cleanedPage = ingestor.processPostToHtml(cleaned);
+  console.assert(cleanedPage.includes('content="https://company.github.io/blog/content/images/2026/08/hero.jpg"'), 'og:image should be absolute');
+  console.assert(/name="description" content="(word ){10,45}word…"/.test(cleanedPage), 'Meta description should be short');
+  console.assert(cleanedPage.includes(cleaned.html), 'Post body must reach the page unaltered, including $ sequences');
+  console.assert(!cleanedPage.includes('ftc-affiliate-disclosure'), 'No disclosure on a post without affiliate links');
+  console.log('✓ Local URLs, ref tags, excerpts, and disclosure verified!');
+
   console.log('\n==================================================');
   console.log('🎉 ALL VERIFICATION TESTS PASSED SUCCESSFULLY! 🎉');
   console.log('==================================================\n');
