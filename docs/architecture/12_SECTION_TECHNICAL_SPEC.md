@@ -24,7 +24,7 @@ contextBridge.exposeInMainWorld]
 Docker CLI & File IO Engine]
     end
     subgraph Local Services
-        Docker[Docker Engine: ghost:5-alpine
+        Docker[Docker Engine: ghost:6-alpine
 Localhost Container]
     end
     subgraph Static Edge Hosts
@@ -50,7 +50,7 @@ Localhost Container]
 ---
 
 ## 3. API Specifications
-* **Ghost Content API (v5)**: `GET http://localhost:<ghostPort>/ghost/api/v5/content/posts/?key=<contentKey>&include=tags,authors`
+* **Ghost Content API (Ghost 5 and 6)**: `GET http://localhost:<ghostPort>/ghost/api/content/posts/?key=<contentKey>&include=tags,authors&limit=100&page=<n>`, page by page until Ghost reports no next page
 * **Electron IPC Channels**: `load-profiles`, `save-profiles`, `start-ghost-docker`, `stop-ghost-docker`, `export-static-site`, `deploy-github`.
 
 ---

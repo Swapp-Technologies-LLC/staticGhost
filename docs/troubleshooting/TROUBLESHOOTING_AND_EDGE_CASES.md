@@ -17,6 +17,6 @@
 ---
 
 ## 🛠️ Field Diagnostic Checklist
-1. **Container Check**: Run `docker ps` to verify container `ghost:5-alpine` is active on port 2368.
+1. **Container Check**: Run `docker ps` to verify the Ghost container (`ghost:6-alpine`, or `ghost:5-alpine` for a project that has not been moved) is active on port 2368.
 2. **Build Asset Verification**: Inspect `outputDir` to confirm `index.html`, `sitemap.xml`, `robots.txt`, and `/search/` directory are present.
 3. **Encryption Verification**: View raw source code of protected post to ensure zero raw plaintext is exposed.

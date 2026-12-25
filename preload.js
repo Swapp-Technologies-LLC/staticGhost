@@ -9,6 +9,8 @@ contextBridge.exposeInMainWorld('ghostAppAPI', {
   selectDirectory: () => ipcRenderer.invoke('select-directory'),
   dockerStatus: (containerName, port) => ipcRenderer.invoke('docker-status', containerName, port),
   dockerStart: (options) => ipcRenderer.invoke('docker-start', options),
+  moveToGhost6: (options) => ipcRenderer.invoke('ghost-move-to-6', options),
+  onGhostMoveProgress: (callback) => ipcRenderer.on('ghost-move-progress', (_event, text) => callback(text)),
   dockerStop: (containerName) => ipcRenderer.invoke('docker-stop', containerName),
   dockerStartFileBrowser: (options) => ipcRenderer.invoke('docker-start-filebrowser', options),
   filebrowserStatus: (containerName, port) => ipcRenderer.invoke('filebrowser-status', containerName, port),

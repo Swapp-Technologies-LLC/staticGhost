@@ -17,7 +17,7 @@ graph TD
     end
 
     subgraph OS Sandboxes
-        Docker[Docker: local ghost:5-alpine]
+        Docker[Docker: local ghost:6-alpine]
         CF[cloudflared: Cloudflare HTTPS Tunnel]
     end
 

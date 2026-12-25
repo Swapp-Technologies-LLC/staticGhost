@@ -1,3 +1,5 @@
+const assert = require('assert');
+const http = require('http');
 const path = require('path');
 const fs = require('fs');
 
@@ -13,7 +15,7 @@ async function runVerificationTests() {
   // Test 1: Ghost Fetcher
   console.log('\n[Test 1] Ghost Fetcher Mock Data...');
   const fetcher = new GhostFetcher();
-  const posts = await fetcher.fetchAllPosts();
+  const posts = fetcher.getMockPosts();
   console.log(`✓ Fetched ${posts.length} posts successfully.`);
   console.assert(posts.length >= 2, 'Should fetch at least 2 posts');
 
@@ -304,6 +306,146 @@ async function runVerificationTests() {
   console.assert(cleanedPage.includes(cleaned.html), 'Post body must reach the page unaltered, including $ sequences');
   console.assert(!cleanedPage.includes('ftc-affiliate-disclosure'), 'No disclosure on a post without affiliate links');
   console.log('✓ Local URLs, ref tags, excerpts, and disclosure verified!');
+
+  // Test 10: Export every post, or stop
+  console.log('\n[Test 10] Paged Post Fetching...');
+  let ghost = {};
+  const server = http.createServer((req, res) => {
+    const query = new URL(req.url, 'http://localhost').searchParams;
+    const page = Number(query.get('page'));
+    const limit = Math.min(Number(query.get('limit')) || 15, 100);
+    if (page === ghost.failOnPage) {
+      res.writeHead(500);
+      return res.end('{}');
+    }
+    const pages = Math.ceil(ghost.count / limit) || 1;
+    const start = (page - 1) * limit;
+    const sent = Array.from({ length: Math.max(0, Math.min(limit, ghost.count - start)) }, (_, i) => ({ id: `${start + i}` }));
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({
+      posts: sent,
+      meta: { pagination: { page, limit, pages, total: ghost.total || ghost.count, next: page < pages ? page + 1 : null } }
+    }));
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const keyed = new GhostFetcher({ baseUrl: `http://127.0.0.1:${server.address().port}`, apiKey: 'key' });
+  try {
+    ghost = { count: 250 };
+    assert.deepStrictEqual((await keyed.fetchAllPosts()).map(p => p.id), Array.from({ length: 250 }, (_, i) => `${i}`), 'Every post, in order');
+    ghost = { count: 250, failOnPage: 3 };
+    await assert.rejects(keyed.fetchAllPosts(), /page 3.*status 500.*Nothing was exported/);
+    ghost = { count: 250, total: 251 };
+    await assert.rejects(keyed.fetchAllPosts(), /reports 251 posts but sent 250/);
+    ghost = { count: 0 };
+    await assert.rejects(keyed.fetchAllPosts(), /no published posts/);
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
+  await assert.rejects(new GhostFetcher().fetchAllPosts(), /API key is needed/);
+  await assert.rejects(new GhostFetcher({ baseUrl: 'http://127.0.0.1:1', apiKey: 'key' }).fetchAllPosts(), /Could not read page 1/);
+  console.log('✓ Every page is fetched, and any gap stops the export!');
+
+  // Test 11: Amazon Associates statement
+  console.log('\n[Test 11] Amazon Associates Statement...');
+  const statement = 'As an Amazon Associate I earn from qualifying purchases.';
+  const pageWithLink = url => new DesignIngestor().processPostToHtml({ title: 'T', slug: 't', html: `<a href="${url}">x</a>` });
+  assert(pageWithLink('https://www.amazon.com/dp/1?tag=me-20').includes(statement));
+  assert(pageWithLink('https://amzn.to/abc').includes(statement));
+  const bestBuy = pageWithLink('https://bestbuy.com/x?from=amazon.com');
+  assert(bestBuy.includes('ftc-affiliate-disclosure') && !bestBuy.includes(statement), 'Only for links to Amazon itself');
+  assert(!pageWithLink('https://example.com').includes(statement));
+  console.log('✓ Amazon statement appears only on posts with Amazon links!');
+
+  // Test 12: Search index fields
+  console.log('\n[Test 12] Search Index Fields...');
+  const indexDir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'staticghost-'));
+  const longPost = { title: 'Long', slug: 'long', html: `<p>${'word '.repeat(500)}</p>`, published_at: '2026-12-01T00:00:00.000Z', feature_image: 'content/images/a.jpg' };
+  PagefindIndexer.createSearchIndex(indexDir, [longPost, { title: 'Bare', slug: 'bare', feature_image: null }]);
+  const indexWindow = {};
+  new Function('window', fs.readFileSync(path.join(indexDir, 'search', 'search-index.js'), 'utf8'))(indexWindow);
+  fs.rmSync(indexDir, { recursive: true });
+  const [longEntry, bareEntry] = indexWindow.SEARCH_INDEX;
+  assert.deepStrictEqual(longEntry, {
+    id: 'long', title: 'Long', url: './long.html', excerpt: 'Long', tags: '',
+    published_at: '2026-12-01T00:00:00.000Z', feature_image: 'content/images/a.jpg', reading_time: 3
+  });
+  assert(ingestor.processPostToHtml(longPost).includes('⏱️ 3 min read'), 'Page and index must agree');
+  assert.strictEqual(bareEntry.feature_image, '');
+  console.log('✓ Search index has date, image, and reading time!');
+
+  // Test 13: Which Ghost opens which data, and the move to Ghost 6
+  console.log('\n[Test 13] Ghost Versions & Move to Ghost 6...');
+  const GhostUpgrade = require('./lib/ghost-upgrade');
+  const real = { docker: DockerGhost.docker, status: DockerGhost.getContainerStatus, read: DockerGhost.readVolume, wait: GhostUpgrade.waitForGhost };
+  const counts = { posts: 3, pages: 1, tags: 2, members: 0 };
+  let calls;
+  let containers;
+  let volumes;
+  try {
+    DockerGhost.getContainerStatus = async name => ({ exists: containers.has(name), running: containers.get(name) === true });
+    GhostUpgrade.waitForGhost = async ({ major }) => `${major}.1`;
+    DockerGhost.docker = async (args) => {
+      calls.push(args.join(' '));
+      const [command, second] = args;
+      if (command === 'volume' && second === 'ls') return volumes.has(args[4].slice(6, -1)) ? 'found' : '';
+      if (command === 'volume' && second === 'create') volumes.add(args[2]);
+      if (command === 'volume' && second === 'rm') volumes.delete(args[2]);
+      if (command === 'run' && second === '-d') containers.set(args[3], true);
+      if (command === 'start') containers.set(second, true);
+      if (command === 'stop') containers.set(args[args.length - 1], false);
+      if (command === 'rm') containers.delete(args[args.length - 1]);
+      if (command === 'container') {
+        return JSON.stringify([{
+          Config: { Env: ['PATH=/bin', 'GHOST_VERSION=5.80.5', ...DockerGhost.defaultEnv('http://localhost:2400')] },
+          State: { Running: containers.get('blog') },
+          Mounts: [{ Type: 'volume', Name: 'vol', Destination: '/var/lib/ghost/content' }],
+          HostConfig: { PortBindings: { '2368/tcp': [{ HostPort: '2400' }] } }
+        }]);
+      }
+      return '';
+    };
+
+    const imageFor = async (version, hasVolume = true) => {
+      calls = [];
+      containers = new Map();
+      volumes = new Set(hasVolume ? ['vol'] : []);
+      DockerGhost.readVolume = async () => ({ version });
+      const res = await DockerGhost.startGhostContainer({ containerName: 'blog', volumeName: 'vol' });
+      const run = calls.find(call => call.startsWith('run -d'));
+      return res.success ? run.split(' ').pop() : res.error;
+    };
+    assert.strictEqual(await imageFor(null, false), 'ghost:6-alpine', 'New project');
+    assert.strictEqual(await imageFor('5.130'), 'ghost:5-alpine', 'Ghost 5 data must never be opened by Ghost 6 on Start');
+    assert.strictEqual(await imageFor('6.85'), 'ghost:6-alpine');
+    assert.match(await imageFor('7.0'), /cannot open safely/);
+
+    const move = async (countsAfter) => {
+      calls = [];
+      containers = new Map([['blog', true]]);
+      volumes = new Set(['vol']);
+      DockerGhost.readVolume = async name => (name === 'vol' ? { version: '5.80', counts } : { version: '6.1', counts: countsAfter });
+      const res = await GhostUpgrade.move({ containerName: 'blog' });
+      assert(containers.has('blog') && volumes.has('vol'), 'The Ghost 5 container and volume are never removed');
+      assert(calls.every(call => !/-v vol:/.test(call) || call.includes('-v vol:/from:ro')), 'The Ghost 5 volume is only mounted read-only');
+      return res;
+    };
+    const moved = await move(counts);
+    assert(moved.success, moved.error);
+    assert.deepStrictEqual([moved.containerName, moved.volumeName, moved.port], ['blog-v6', 'vol_v6', 2400]);
+    assert.deepStrictEqual(calls.filter(call => call.startsWith('run -d')).map(call => call.split(' ').pop()), ['ghost:5-alpine', 'ghost:6-alpine'], 'An older 5.x goes to the last 5.x first');
+    assert(containers.get('blog') === false && containers.get('blog-v6') === true);
+
+    const undone = await move({ ...counts, posts: 2 });
+    assert(!undone.success && /3 posts before, 2 after/.test(undone.error));
+    assert.deepStrictEqual([[...containers], [...volumes]], [[['blog', true]], ['vol']], 'A failed move leaves only the Ghost 5 blog, running');
+  } finally {
+    DockerGhost.docker = real.docker;
+    DockerGhost.getContainerStatus = real.status;
+    DockerGhost.readVolume = real.read;
+    GhostUpgrade.waitForGhost = real.wait;
+  }
+  console.log('✓ Start follows the data, and a failed move leaves the old blog running!');
 
   console.log('\n==================================================');
   console.log('🎉 ALL VERIFICATION TESTS PASSED SUCCESSFULLY! 🎉');

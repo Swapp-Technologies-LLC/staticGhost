@@ -377,16 +377,24 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
+  const ghostMoveBox = document.getElementById('ghost-move-box');
+
   async function checkDocker() {
     if (window.ghostAppAPI && dockerInfoBox && dockerContainerNameInput) {
       const port = parseInt(dockerPortInput.value) || 2368;
       const res = await window.ghostAppAPI.dockerStatus(dockerContainerNameInput.value, port);
       if (!res.installed) {
         setDockerStatusLines(['Docker CLI not detected. Please install Docker Desktop for Mode A.']);
+        if (ghostMoveBox) ghostMoveBox.style.display = 'none';
       } else {
         const lines = [
-          `Ghost container '${dockerContainerNameInput.value}': ${res.status} (Port ${dockerPortInput.value})`
+          `Ghost container '${dockerContainerNameInput.value}': ${res.status} (Port ${dockerPortInput.value})${res.ghostVersion ? `, Ghost ${res.ghostVersion}` : ''}`
         ];
+        if (ghostMoveBox) ghostMoveBox.style.display = /^5\./.test(res.ghostVersion) ? 'block' : 'none';
+        const kept = profiles.find(item => item.id === activeProfileId)?.previousGhost;
+        if (kept && kept.containerName !== dockerContainerNameInput.value) {
+          lines.push(`Ghost 5 blog from before the move: container '${kept.containerName}', volume '${kept.volumeName}'`);
+        }
         // Only shown once the file browser has actually been created.
         const fb = res.fileBrowser;
         if (fb && fb.exists) {
@@ -416,6 +424,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           if (rawName) {
             const formattedName = rawName
               .replace(/^ghost[-_]/i, '')
+              .replace(/-v6(-\d+)?$/i, '')
               .replace(/[-_]/g, ' ')
               .replace(/\b\w/g, c => c.toUpperCase());
 
@@ -436,6 +445,36 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         checkDocker();
       }
+    });
+  }
+
+  const btnMoveGhost6 = document.getElementById('btn-move-ghost-6');
+  if (btnMoveGhost6 && window.ghostAppAPI) {
+    window.ghostAppAPI.onGhostMoveProgress(text => setDockerFeedback(text));
+    btnMoveGhost6.addEventListener('click', async () => {
+      if (!confirm('Move this project to Ghost 6?\n\nStaticGhost stops the blog, copies it, and upgrades the copy. Your Ghost 5 blog is kept. This can take several minutes.')) return;
+
+      saveCurrentProfileData();
+      const p = profiles.find(item => item.id === activeProfileId);
+      // Nothing may start, stop or switch this project until the move is over.
+      const locked = [btnMoveGhost6, btnStartDocker, document.getElementById('btn-stop-docker'), btnBrowseFiles,
+        projectSelect, btnAddProject, dockerContainerNameInput, dockerPortInput, dockerVolumeInput].filter(Boolean);
+      locked.forEach(el => { el.disabled = true; });
+      try {
+        const res = await window.ghostAppAPI.moveToGhost6({ containerName: p.containerName });
+        if (res.success) {
+          p.containerName = res.containerName;
+          p.volumeName = res.volumeName;
+          p.port = res.port;
+          p.previousGhost = res.previous;
+          applyActiveProfile(p);
+          saveCurrentProfileData();
+        }
+        setDockerFeedback(res.message || res.error, !res.success);
+      } finally {
+        locked.forEach(el => { el.disabled = false; });
+      }
+      checkDocker();
     });
   }
 
@@ -599,7 +638,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (window.ghostAppAPI) {
         if (!key) {
           exportResultBox.style.color = '#ff9f1c';
-          exportResultBox.innerHTML = '⚠️ <strong>No Content API Key configured.</strong> Exporting layout using local mock posts...';
+          exportResultBox.innerHTML = '⚠️ <strong>No Content API Key configured.</strong> Exporting a layout preview with made-up sample posts...';
           await new Promise(r => setTimeout(r, 1500));
         } else {
           const testRes = await window.ghostAppAPI.testGhostConnection({ baseUrl: url, apiKey: key });

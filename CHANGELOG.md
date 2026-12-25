@@ -9,8 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✨ Added
+
+* **Move to Ghost 6**: A button for projects on Ghost 5. It upgrades a copy, checks the counts of posts, pages, tags, and members, and keeps the Ghost 5 container and volume. If anything fails, the Ghost 5 blog is started again.
+* **Search index**: Each post now carries `published_at`, `feature_image`, and `reading_time` (minutes).
+
+### 🔄 Changed
+
+* **New projects use Ghost 6.**
+* **Start checks the data first**: When only a project's volume is left, it opens with the Ghost version that wrote it, so Ghost 5 data is never upgraded without a copy.
+
 ### 🛠️ Fixed
 
+* **Blogs with over 100 posts**: Posts are fetched page by page, because Ghost 6 sends at most 100 at a time.
+* **Failed exports**: An export with an API key stops with an error if Ghost cannot be read or has no posts. Previously it wrote made-up sample posts.
+* **Amazon links**: The affiliate disclosure includes the sentence that Amazon Associates requires.
 * **Images in exported posts**: Images uploaded to the local Ghost are now copied into the export and linked relatively. Previously they pointed at `localhost` and were broken for every visitor. Images that cannot be copied are listed in the export result.
 * **Links between posts**: Now point at the exported pages, and video thumbnails are copied like other images.
 * **Home page description**: Uses the blog's name instead of fixed product wording.

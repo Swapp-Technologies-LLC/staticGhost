@@ -24,7 +24,8 @@ This guide details the development workflow, project architecture, compilation p
 | **`src/index.html`** | Desktop app UI layouts, tabs, forms, and custom modal windows. |
 | **`src/renderer.js`** | Electron Renderer Process. Handles client-side state, form data binding, profile creation, and button event listeners. |
 | **`src/styles.css`** | App custom styling (dark mode, glassmorphism, buttons, grids, layout panels). |
-| **`lib/ghost-fetcher.js`** | Ghost Content API client wrapper. Handles Docker/local connections, credentials parsing, and fallback mock data. |
+| **`lib/ghost-fetcher.js`** | Ghost Content API client wrapper. Handles Docker/local connections, page-by-page fetching that stops on any error, and sample posts for layout previews. |
+| **`lib/ghost-upgrade.js`** | "Move to Ghost 6": upgrades a copy of a project's volume and keeps the Ghost 5 container and volume. |
 | **`lib/design-ingestor.js`** | Exporter compiler engine. Parses raw post HTML, auto-tags affiliate links, wraps content into layouts, and extracts photos. |
 | **`lib/static-crypto-password.js`** | Build-time AES-256 password protection encoder and browser decryption script generator. |
 | **`lib/rss-sitemap-generator.js`** | XML compiler for feed readers (`rss.xml`) and search engines (`sitemap.xml`). |

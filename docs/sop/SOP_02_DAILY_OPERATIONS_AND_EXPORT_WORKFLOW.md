@@ -21,7 +21,7 @@ sequenceDiagram
     participant Output as Static Output Dir
 
     Operator->>App: Click [Start Local Ghost Container]
-    App->>Docker: Launch container ghost:5-alpine
+    App->>Docker: Launch container ghost:6-alpine
     Operator->>Docker: Open localhost:2368/ghost & Write Post
     Operator->>App: Click [Export Static Site]
     App->>Engine: Fetch Content API JSON

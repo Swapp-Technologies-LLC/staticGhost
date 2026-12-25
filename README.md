@@ -51,7 +51,7 @@
 ## ✨ Features
 
 - **📂 Multi-Project Profiles**: Manage multiple independent project blogs (e.g. *Project A*, *Project B*) each with their own Docker container, volume, port, design layout, logo, and GitHub repository.
-- **🐳 Mode A: Docker & Cloudflare Tunnel**: Run Ghost locally in a dedicated Docker container (`ghost:5-alpine`) with isolated persistent volumes, and manage files instantly via the built-in 1-click Web File Browser.
+- **🐳 Mode A: Docker & Cloudflare Tunnel**: Run Ghost locally in a dedicated Docker container (`ghost:6-alpine`) with isolated persistent volumes, and manage files instantly via the built-in 1-click Web File Browser.
 - **⚡ Mode B: Static HTML Exporter**: Convert Ghost posts into zero-cost, static HTML pages ready for GitHub Pages.
 - **🎨 Custom Design & Logo Ingestion**: Import your main website's `layout.html` file so blog posts share your exact header, footer, navbar, logos, and CSS styling.
 - **💰 Affiliate Link Automation**: Auto-tags product links (`amazon.com`, `bestbuy.com`, etc.) with `rel="sponsored nofollow noopener"` and `target="_blank"` for Google SEO compliance and link monetization tracking.
@@ -135,7 +135,7 @@ When running a local Ghost instance via **Mode A (Docker)**:
 
 ## 🔑 Ghost Content API Key Setup
 
-To fetch and compile posts from your local Ghost container, the StaticGhost Exporter requires a valid **Content API Key**. Without it, the exporter will fall back to exporting the template mock posts.
+To fetch and compile posts from your local Ghost container, the StaticGhost Exporter requires a valid **Content API Key**. Without it, the exporter only makes a layout preview with made-up sample posts and says so. With a key, it exports every published post or stops with an error and writes no pages.
 
 Follow these steps to generate and connect your API key:
 

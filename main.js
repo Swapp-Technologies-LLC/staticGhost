@@ -36,6 +36,7 @@ const DesignIngestor = require('./lib/design-ingestor');
 const RssSitemapGenerator = require('./lib/rss-sitemap-generator');
 const PagefindIndexer = require('./lib/pagefind-indexer');
 const DockerGhost = require('./lib/docker-ghost');
+const GhostUpgrade = require('./lib/ghost-upgrade');
 const CloudflareTunnel = require('./lib/cloudflare-tunnel');
 const CloudDeployer = require('./lib/cloud-deployer');
 const {
@@ -280,13 +281,25 @@ ipcMain.handle('docker-status', async (event, containerName, port) => {
   // Ghost container's status line (see lib/docker-ghost.js).
   const status = await DockerGhost.getGhostContainerStatus(name);
   const fileBrowser = await DockerGhost.getFileBrowserStatus(name, port);
-  return { installed: true, ...status, fileBrowser };
+  let ghostVersion = '';
+  if (status.exists) {
+    try {
+      ghostVersion = (await GhostUpgrade.inspect(name)).version;
+    } catch (e) {}
+  }
+  return { installed: true, ...status, ghostVersion, fileBrowser };
 });
 
 ipcMain.handle('get-app-version', () => app.getVersion());
 
 ipcMain.handle('docker-start', async (event, options) => {
   return await DockerGhost.startGhostContainer(options);
+});
+
+ipcMain.handle('ghost-move-to-6', async (event, options) => {
+  return await GhostUpgrade.move(options, (text) => {
+    if (!event.sender.isDestroyed()) event.sender.send('ghost-move-progress', text);
+  });
 });
 
 ipcMain.handle('docker-stop', async (event, containerName) => {
@@ -463,7 +476,9 @@ ipcMain.handle('export-static-site', async (event, config) => {
     }
 
     const fetcher = new GhostFetcher({ baseUrl: config.ghostUrl, apiKey: config.ghostApiKey });
-    const fetchedPosts = await fetcher.fetchAllPosts();
+    // Without a key the export is a layout preview with sample posts, and says so.
+    const isPreview = !config.ghostApiKey;
+    const fetchedPosts = isPreview ? fetcher.getMockPosts() : await fetcher.fetchAllPosts();
     const cleanup = new ExportCleanup({ ghostUrl: config.ghostUrl, slugs: fetchedPosts.map(post => post.slug) });
     const posts = fetchedPosts.map(post => cleanup.cleanPost(post));
     const missingImages = await cleanup.downloadAssets(outputDir);
@@ -682,7 +697,7 @@ ipcMain.handle('export-static-site', async (event, config) => {
       exportDir: outputDir,
       postCount: posts.length,
       missingImages,
-      message: `Exported ${posts.length} posts for '${config.siteTitle}'!${missingImages.length ? ` ${missingImages.length} image(s) could not be copied: ${missingImages.join(', ')}` : ''}`
+      message: `${isPreview ? `Layout preview only: exported ${posts.length} made-up sample posts, not your blog. Add your Content API key to export your posts.` : `Exported ${posts.length} posts for '${config.siteTitle}'!`}${missingImages.length ? ` ${missingImages.length} image(s) could not be copied: ${missingImages.join(', ')}` : ''}`
     };
   } catch (err) {
     return { success: false, error: err.message };
