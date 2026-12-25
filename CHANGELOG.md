@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * **Excerpts**: Search results, RSS, and meta descriptions end on a whole word.
 * **Code samples**: `$` sequences in a post are no longer altered during export.
 * **Feature image**: Shown under the post title. Dates are written out in full.
+* **Dependencies**: Electron and other packages updated to releases with published security fixes.
 
 ## [1.1.0] - 2026-09-03
 
