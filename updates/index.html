@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>What's new in StaticGhost</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://staticghost.swapp.solutions/updates/">
+<meta name="description" content="What changed in StaticGhost, in plain words, with the commits behind each change.">
+<link rel="icon" type="image/png" href="staticghost-icon.png">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0b0f19;--card:#111827;--line:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--accent:#00aced;--link:#55b4d4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.draft{background:#1c1a10;border-bottom:1px solid #57491a;color:#f5e6b3;font-size:15px}.draft .wrap{padding-top:10px;padding-bottom:10px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:66px}
+.top a{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--muted);text-decoration:none}
+.top a:hover{color:var(--text)}.top .home{color:var(--text);font-weight:700;font-size:20px}
+.top img{width:46px;height:auto}
+header.wrap{padding-top:72px;padding-bottom:64px}
+h1{font-size:clamp(44px,7vw,76px);line-height:1;letter-spacing:-.02em;font-weight:700;margin:0 0 20px}
+header p{font-size:21px;line-height:1.5;max-width:32em;margin:0}
+article{border-top:1px solid var(--line);padding:64px 0}
+article>.wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px}
+.when{color:var(--muted);padding-top:5px}
+h2{font-size:32px;line-height:1.15;font-weight:600;margin:0 0 16px;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;font-weight:600;margin:36px 0 10px}
+.b p{max-width:40em;margin:0 0 14px}.lead{font-size:19px}.muted{color:var(--muted)}
+figure{margin:28px 0 0;max-width:738px}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+figcaption{margin-top:10px;font-size:16px;color:var(--muted)}
+.b ul{padding-left:20px;margin:0 0 26px;max-width:42em}.b li{margin:6px 0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:999px;background:var(--accent);color:#000;font-weight:600;line-height:1;text-decoration:none}
+.btn:hover{background:#33bdf1}
+.b .commits{list-style:none;padding:0;margin:0;max-width:none;border-bottom:1px solid var(--line)}
+.b .commits li{display:flex;justify-content:space-between;gap:6px 28px;margin:0;padding:13px 0;border-top:1px solid var(--line)}
+.commits a{overflow-wrap:anywhere}.commits span{flex:none;color:var(--muted);font-size:15px;white-space:nowrap}
+code{font:14px SFMono-Regular,Consolas,"JetBrains Mono",ui-monospace,Menlo,monospace;margin-left:12px}
+.all{border-top:1px solid var(--line);padding:40px 0}.all p{margin:0}
+footer{border-top:1px solid var(--line);padding:32px 0 52px;color:var(--muted);font-size:15px}footer p{margin:0 0 8px;max-width:60em}
+@media(max-width:860px){.wrap{padding-left:20px;padding-right:20px}header.wrap{padding-top:44px;padding-bottom:40px}article{padding:40px 0}article>.wrap{grid-template-columns:minmax(0,1fr);gap:10px}h2{font-size:28px}}
+@media(max-width:640px){.b .commits li{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="home" href="https://staticghost.swapp.solutions/"><img src="staticghost-icon.png" width="383" height="314" alt="">StaticGhost</a><a href="https://github.com/Swapp-Technologies-LLC/staticGhost">GitHub</a></div></div>
+<main>
+<header class="wrap">
+<h1>What's new</h1>
+<p>What changed in StaticGhost, in plain words, with the commits behind each change.</p>
+</header>
+
+<article id="2026-12-29"><div class="wrap">
+<div class="when"><time datetime="2026-12-29">December 29, 2026</time></div>
+<div class="b">
+<h2>A sharper logo</h2>
+<p class="lead">The StaticGhost logo and icon now show the Swapp mark correctly, on this site and in the app.</p>
+<p class="muted">On this site and in the source code. Not in an installer yet.</p>
+
+<h3>Commits</h3>
+<ul class="commits">
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/f08fa0468cdb826dbfd334785384b6ddd9951be8">Use the real Swapp mark in the StaticGhost logo and icon</a><span><time datetime="2026-12-29T19:16:44+00:00">December 29, 2026</time> <code>f08fa04</code></span></li>
+</ul>
+</div></div></article>
+
+<article id="2026-12-25"><div class="wrap">
+<div class="when"><time datetime="2026-12-25">December 25, 2026</time></div>
+<div class="b">
+<h2>Ghost 6, and blogs with more than 100 posts</h2>
+<p class="lead">New projects now run Ghost 6. A Ghost 5 blog can move with one button: StaticGhost upgrades a copy and keeps the original. Exports fetch posts page by page, so posts beyond the first 100 are included.</p>
+<p class="muted">In the source code. Not in an installer yet.</p>
+<figure><img src="pictures/move-to-ghost-6.png" width="1476" height="394" alt="The Local Ghost screen for a sample blog. The status line says it runs Ghost 5.130.6. Below it, a Move to Ghost 6 button sits beside a note that the move upgrades a copy and keeps the Ghost 5 blog."><figcaption>The Move to Ghost 6 button, shown with a sample blog. It appears only when a blog still runs Ghost 5.</figcaption></figure>
+<h3>Also changed</h3>
+<ul><li>Posts with Amazon affiliate links now carry the sentence Amazon Associates requires.</li><li>If StaticGhost can&#39;t read your blog, the export stops and shows an error.</li></ul>
+<p><a class="btn" href="https://github.com/Swapp-Technologies-LLC/staticGhost#readme">Get the source code</a></p>
+<h3>Commits</h3>
+<ul class="commits">
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/104e83f3c9bf663dc24a5bd9c2422b7c5a11664e">Support Ghost 6 and blogs with over 100 posts</a><span><time datetime="2026-12-25">December 25, 2026</time> <code>104e83f</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/e05bdedc7dfe0fd4a3e54a293862aea49d63d3ba">Update dependencies with published security fixes</a><span><time datetime="2026-12-25">December 25, 2026</time> <code>e05bded</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/4a22b0ef72d008ff109390b970a3f2b9dad8a00b">Match lockfile version to package.json (1.1.1)</a><span><time datetime="2026-12-25">December 25, 2026</time> <code>4a22b0e</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/c6a4ecea750fdb104a6caf1097b3f17d3ab461e8">Remove updater test leftovers from the repo root</a><span><time datetime="2026-12-25">December 25, 2026</time> <code>c6a4ece</code></span></li>
+</ul>
+</div></div></article>
+
+<article id="2026-12-23"><div class="wrap">
+<div class="when"><time datetime="2026-12-23">December 23, 2026</time></div>
+<div class="b">
+<h2>Pictures and links that work for your readers</h2>
+<p class="lead">Pictures you upload to Ghost are now copied into the export, and links between your posts point at the exported pages. Before this, uploaded pictures only loaded on the computer that made the export.</p>
+<p class="muted">In the source code. Not in an installer yet.</p>
+
+<h3>Commits</h3>
+<ul class="commits">
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/26ffcd6a71b020e929b969349a98ad3363ff921a">Point links between posts at exported pages; use the blog name in the home page description</a><span><time datetime="2026-12-23">December 23, 2026</time> <code>26ffcd6</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/def03acbb1f59df0d0d7599cec07795dc539ad84">Make exported posts work away from the author&#39;s computer</a><span><time datetime="2026-12-23">December 23, 2026</time> <code>def03ac</code></span></li>
+</ul>
+</div></div></article>
+
+<article id="2026-10-27"><div class="wrap">
+<div class="when"><time datetime="2026-10-27">October 27, 2026</time></div>
+<div class="b">
+<h2>StaticGhost can tell you about new versions</h2>
+<p class="lead">When it starts, StaticGhost can check GitHub for a new version. Nothing downloads until you click, and you can turn the check off in Settings.</p>
+<p class="muted">In the source code. Not in an installer yet.</p>
+
+<h3>Commits</h3>
+<ul class="commits">
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/319549f8172c68fc77b0ab713c29d24756180db7">Add opt-in in-app update notifications</a><span><time datetime="2026-10-27">October 27, 2026</time> <code>319549f</code></span></li>
+</ul>
+</div></div></article>
+
+<article id="2026-09-22"><div class="wrap">
+<div class="when"><time datetime="2026-09-22">September 22, 2026</time></div>
+<div class="b">
+<h2>One clear license</h2>
+<p class="lead">StaticGhost is licensed under AGPL-3.0-only, and the full license text now comes with the code. Earlier pages said MIT, which was wrong.</p>
+<p class="muted">In the source code. Not in an installer yet.</p>
+
+<h3>Commits</h3>
+<ul class="commits">
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/918c3dd126b52ccf5525ddde6f8d0712b442b0be">Accurate donation wording; replace own-trademark claim with Ghost non-affiliation statement</a><span><time datetime="2026-09-22">September 22, 2026</time> <code>918c3dd</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/4a08146ae022c0525ae3adf55d493cee3409de85">Fix startup order: run initial profile load after all element lookups are initialized</a><span><time datetime="2026-09-22">September 22, 2026</time> <code>4a08146</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/139cffe5fd472d2e6dde289fdf5b4e5e5d00b9dd">Fix CodeQL alerts: no HTML interpolation in renderer, CSP, cheerio word count, SRI on landing page</a><span><time datetime="2026-09-22">September 22, 2026</time> <code>139cffe</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/7d9392a3e0f5665d6518f5a1355a3d4c61ebe26d">Regenerate stale lockfile; drop unused deps; resolve Dependabot alerts</a><span><time datetime="2026-09-22">September 22, 2026</time> <code>7d9392a</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/16708ce53fb8b7a99b257fc93581949cc8b0cb62">Update v1.0.0 changelog notice to reflect installer removal from GitHub Releases on 2026-09-22</a><span><time datetime="2026-09-22">September 22, 2026</time> <code>16708ce</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/bb7f5a00abbe6acde5f9f8ae31f942600bc7dc46">Correct v1.0.0 changelog licensing entry to reflect what was actually published</a><span><time datetime="2026-09-22">September 22, 2026</time> <code>bb7f5a0</code></span></li>
+</ul>
+</div></div></article>
+
+<article id="2026-09-03"><div class="wrap">
+<div class="when"><time datetime="2026-09-03">September 3, 2026</time></div>
+<div class="b">
+<h2>Version 1.1.0: Ghost stays on your own computer</h2>
+<p class="lead">Ghost and the file browser now answer only on the computer they run on, not to other devices on your network. File browser sessions close after 15 minutes unless you extend them.</p>
+<p class="muted">In the source code. This version was never offered as a download.</p>
+
+<h3>Commits</h3>
+<ul class="commits">
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/c627f387fd1a651d3ea45638d5dc38f7c39bc732">Draft CHANGELOG.md leading with loopback port-binding security fix and container name anchor regex for v1.1.0</a><span><time datetime="2026-09-03">September 3, 2026</time> <code>c627f38</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/aca1ebcf793088d59f0de8a03e4627d03305162f">Allowlist and track SITE_VISUAL_PATTERNS.md and enforce LF line endings via .gitattributes</a><span><time datetime="2026-09-03">September 3, 2026</time> <code>aca1ebc</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/2cec72ebcb3f9f9bd6e1e146cda94c21937f08aa">Exclude SVG files from repo-guard check 3 to prevent false positives on SVG path coordinate decimals matching 10.x.x.x private IP regex</a><span><time datetime="2026-09-03">September 3, 2026</time> <code>2cec72e</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/7da0d5ca9fbdac7d513b99da1c6c77cfc3dbc089">Refine File Browser UI control grouping, timer badge styling, and active session tab reopening</a><span><time datetime="2026-08-28">August 28, 2026</time> <code>7da0d5c</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/b1097d5ec7eebf2c77a3dccc207e369b0429bea1">Refine container status formatting (Exited -&#62; Stopped) and remove redundant Pro pill from Cloudflare card header</a><span><time datetime="2026-08-28">August 28, 2026</time> <code>b1097d5</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/da4d65906711505862a604f4703076fbe05f8ca7">Configure nsis.artifactName to StaticGhost Setup \.\</a><span><time datetime="2026-08-28">August 28, 2026</time> <code>da4d659</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/5883abd87cf5a579efc771d21b784e6d3f05d4ac">Bump version to v1.1.0, add dynamic appVersion rendering, and compile StaticGhost Setup 1.1.0.exe installer</a><span><time datetime="2026-08-28">August 28, 2026</time> <code>5883abd</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/9aa21b8c5f79dc97b2df91ebd542d2903c7c8d00">Implement time-boxed file browser session timer (15m default, +15m extend, 2h max cap), pinned image filebrowser/filebrowser:v2.30.0, startup/shutdown sweeps, and test suite 8</a><span><time datetime="2026-08-28">August 28, 2026</time> <code>9aa21b8</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/e8659c96a7cf12a38e1ba909ee093cbc1c918b85">Pass options.siteUrl to Docker Ghost container url environment variable so email newsletters format links with public production site URL</a><span><time datetime="2026-08-28">August 28, 2026</time> <code>e8659c9</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/f488177468141100b6eb5f4ca1f20b41f6e89dad">Disable security__staffDeviceVerification in local Docker Ghost containers to prevent 2FA verification prompts on localhost</a><span><time datetime="2026-08-28">August 28, 2026</time> <code>f488177</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/bbdb88f7de7c39ec7c9e003bf99615e1feba7f9b">Fix local Docker Ghost mail transport timeout error by adding mail__transport=stub and mail__from=noreply@localhost</a><span><time datetime="2026-08-28">August 28, 2026</time> <code>bbdb88f</code></span></li>
+<li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commit/d452b9e94bf611740b0b980a2caa181fd29937d4">Apply Master Security &#38; Observability Standards: parameterize CLI execFile, add lib/logger.js structured JSON logger, OpenTelemetry spans, and test suite 7</a><span><time datetime="2026-08-19">August 19, 2026</time> <code>d452b9e</code></span></li>
+</ul>
+</div></div></article>
+
+<div class="all"><div class="wrap"><p>This list starts on August 19, 2026 and leaves out a few commits. <a href="https://github.com/Swapp-Technologies-LLC/staticGhost/commits/main">See every commit on GitHub</a>.</p></div></div>
+</main>
+<footer><div class="wrap"><p>StaticGhost is an independent project by Swapp Technologies LLC and is not affiliated with or endorsed by the Ghost Foundation. Ghost is a trademark of the Ghost Foundation.</p><p>&copy; 2026 Swapp Technologies LLC. All rights reserved.</p></div></footer>
+</body>
+</html>

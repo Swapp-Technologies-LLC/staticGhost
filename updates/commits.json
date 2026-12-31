@@ -1,0 +1,132 @@
+[
+ {
+  "sha": "f08fa0468cdb826dbfd334785384b6ddd9951be8",
+  "date": "2026-12-29T19:16:44+00:00",
+  "subject": "Use the real Swapp mark in the StaticGhost logo and icon"
+ },
+ {
+  "sha": "104e83f3c9bf663dc24a5bd9c2422b7c5a11664e",
+  "date": "2026-12-25",
+  "subject": "Support Ghost 6 and blogs with over 100 posts"
+ },
+ {
+  "sha": "e05bdedc7dfe0fd4a3e54a293862aea49d63d3ba",
+  "date": "2026-12-25",
+  "subject": "Update dependencies with published security fixes"
+ },
+ {
+  "sha": "4a22b0ef72d008ff109390b970a3f2b9dad8a00b",
+  "date": "2026-12-25",
+  "subject": "Match lockfile version to package.json (1.1.1)"
+ },
+ {
+  "sha": "c6a4ecea750fdb104a6caf1097b3f17d3ab461e8",
+  "date": "2026-12-25",
+  "subject": "Remove updater test leftovers from the repo root"
+ },
+ {
+  "sha": "26ffcd6a71b020e929b969349a98ad3363ff921a",
+  "date": "2026-12-23",
+  "subject": "Point links between posts at exported pages; use the blog name in the home page description"
+ },
+ {
+  "sha": "def03acbb1f59df0d0d7599cec07795dc539ad84",
+  "date": "2026-12-23",
+  "subject": "Make exported posts work away from the author's computer"
+ },
+ {
+  "sha": "319549f8172c68fc77b0ab713c29d24756180db7",
+  "date": "2026-10-27",
+  "subject": "Add opt-in in-app update notifications"
+ },
+ {
+  "sha": "918c3dd126b52ccf5525ddde6f8d0712b442b0be",
+  "date": "2026-09-22",
+  "subject": "Accurate donation wording; replace own-trademark claim with Ghost non-affiliation statement"
+ },
+ {
+  "sha": "4a08146ae022c0525ae3adf55d493cee3409de85",
+  "date": "2026-09-22",
+  "subject": "Fix startup order: run initial profile load after all element lookups are initialized"
+ },
+ {
+  "sha": "139cffe5fd472d2e6dde289fdf5b4e5e5d00b9dd",
+  "date": "2026-09-22",
+  "subject": "Fix CodeQL alerts: no HTML interpolation in renderer, CSP, cheerio word count, SRI on landing page"
+ },
+ {
+  "sha": "7d9392a3e0f5665d6518f5a1355a3d4c61ebe26d",
+  "date": "2026-09-22",
+  "subject": "Regenerate stale lockfile; drop unused deps; resolve Dependabot alerts"
+ },
+ {
+  "sha": "16708ce53fb8b7a99b257fc93581949cc8b0cb62",
+  "date": "2026-09-22",
+  "subject": "Update v1.0.0 changelog notice to reflect installer removal from GitHub Releases on 2026-09-22"
+ },
+ {
+  "sha": "bb7f5a00abbe6acde5f9f8ae31f942600bc7dc46",
+  "date": "2026-09-22",
+  "subject": "Correct v1.0.0 changelog licensing entry to reflect what was actually published"
+ },
+ {
+  "sha": "c627f387fd1a651d3ea45638d5dc38f7c39bc732",
+  "date": "2026-09-03",
+  "subject": "Draft CHANGELOG.md leading with loopback port-binding security fix and container name anchor regex for v1.1.0"
+ },
+ {
+  "sha": "aca1ebcf793088d59f0de8a03e4627d03305162f",
+  "date": "2026-09-03",
+  "subject": "Allowlist and track SITE_VISUAL_PATTERNS.md and enforce LF line endings via .gitattributes"
+ },
+ {
+  "sha": "2cec72ebcb3f9f9bd6e1e146cda94c21937f08aa",
+  "date": "2026-09-03",
+  "subject": "Exclude SVG files from repo-guard check 3 to prevent false positives on SVG path coordinate decimals matching 10.x.x.x private IP regex"
+ },
+ {
+  "sha": "7da0d5ca9fbdac7d513b99da1c6c77cfc3dbc089",
+  "date": "2026-08-28",
+  "subject": "Refine File Browser UI control grouping, timer badge styling, and active session tab reopening"
+ },
+ {
+  "sha": "b1097d5ec7eebf2c77a3dccc207e369b0429bea1",
+  "date": "2026-08-28",
+  "subject": "Refine container status formatting (Exited -> Stopped) and remove redundant Pro pill from Cloudflare card header"
+ },
+ {
+  "sha": "da4d65906711505862a604f4703076fbe05f8ca7",
+  "date": "2026-08-28",
+  "subject": "Configure nsis.artifactName to StaticGhost Setup \\.\\"
+ },
+ {
+  "sha": "5883abd87cf5a579efc771d21b784e6d3f05d4ac",
+  "date": "2026-08-28",
+  "subject": "Bump version to v1.1.0, add dynamic appVersion rendering, and compile StaticGhost Setup 1.1.0.exe installer"
+ },
+ {
+  "sha": "9aa21b8c5f79dc97b2df91ebd542d2903c7c8d00",
+  "date": "2026-08-28",
+  "subject": "Implement time-boxed file browser session timer (15m default, +15m extend, 2h max cap), pinned image filebrowser/filebrowser:v2.30.0, startup/shutdown sweeps, and test suite 8"
+ },
+ {
+  "sha": "e8659c96a7cf12a38e1ba909ee093cbc1c918b85",
+  "date": "2026-08-28",
+  "subject": "Pass options.siteUrl to Docker Ghost container url environment variable so email newsletters format links with public production site URL"
+ },
+ {
+  "sha": "f488177468141100b6eb5f4ca1f20b41f6e89dad",
+  "date": "2026-08-28",
+  "subject": "Disable security__staffDeviceVerification in local Docker Ghost containers to prevent 2FA verification prompts on localhost"
+ },
+ {
+  "sha": "bbdb88f7de7c39ec7c9e003bf99615e1feba7f9b",
+  "date": "2026-08-28",
+  "subject": "Fix local Docker Ghost mail transport timeout error by adding mail__transport=stub and mail__from=noreply@localhost"
+ },
+ {
+  "sha": "d452b9e94bf611740b0b980a2caa181fd29937d4",
+  "date": "2026-08-19",
+  "subject": "Apply Master Security & Observability Standards: parameterize CLI execFile, add lib/logger.js structured JSON logger, OpenTelemetry spans, and test suite 7"
+ }
+]

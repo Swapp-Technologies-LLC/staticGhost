@@ -1,0 +1,61 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-29",
+      "last": "f08fa04",
+      "title": "A sharper logo",
+      "text": "The StaticGhost logo and icon now show the Swapp mark correctly, on this site and in the app.",
+      "status": "On this site and in the source code. Not in an installer yet."
+    },
+    {
+      "date": "2026-12-25",
+      "last": "104e83f",
+      "title": "Ghost 6, and blogs with more than 100 posts",
+      "text": "New projects now run Ghost 6. A Ghost 5 blog can move with one button: StaticGhost upgrades a copy and keeps the original. Exports fetch posts page by page, so posts beyond the first 100 are included.",
+      "status": "In the source code. Not in an installer yet.",
+      "picture": {
+        "src": "pictures/move-to-ghost-6.png",
+        "width": 1476,
+        "height": 394,
+        "alt": "The Local Ghost screen for a sample blog. The status line says it runs Ghost 5.130.6. Below it, a Move to Ghost 6 button sits beside a note that the move upgrades a copy and keeps the Ghost 5 blog.",
+        "caption": "The Move to Ghost 6 button, shown with a sample blog. It appears only when a blog still runs Ghost 5."
+      },
+      "small": [
+        "Posts with Amazon affiliate links now carry the sentence Amazon Associates requires.",
+        "If StaticGhost can't read your blog, the export stops and shows an error."
+      ],
+      "button": {
+        "text": "Get the source code",
+        "href": "https://github.com/Swapp-Technologies-LLC/staticGhost#readme"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "last": "26ffcd6",
+      "title": "Pictures and links that work for your readers",
+      "text": "Pictures you upload to Ghost are now copied into the export, and links between your posts point at the exported pages. Before this, uploaded pictures only loaded on the computer that made the export.",
+      "status": "In the source code. Not in an installer yet."
+    },
+    {
+      "date": "2026-10-27",
+      "last": "319549f",
+      "title": "StaticGhost can tell you about new versions",
+      "text": "When it starts, StaticGhost can check GitHub for a new version. Nothing downloads until you click, and you can turn the check off in Settings.",
+      "status": "In the source code. Not in an installer yet."
+    },
+    {
+      "date": "2026-09-22",
+      "last": "918c3dd",
+      "title": "One clear license",
+      "text": "StaticGhost is licensed under AGPL-3.0-only, and the full license text now comes with the code. Earlier pages said MIT, which was wrong.",
+      "status": "In the source code. Not in an installer yet."
+    },
+    {
+      "date": "2026-09-03",
+      "last": "c627f38",
+      "title": "Version 1.1.0: Ghost stays on your own computer",
+      "text": "Ghost and the file browser now answer only on the computer they run on, not to other devices on your network. File browser sessions close after 15 minutes unless you extend them.",
+      "status": "In the source code. This version was never offered as a download."
+    }
+  ]
+}
