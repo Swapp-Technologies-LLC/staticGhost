@@ -83,13 +83,16 @@ fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin
 fieldset span{display:flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--b);background:var(--b);color:var(--f);font-weight:700}
 fieldset input:checked+span{box-shadow:0 0 0 3px var(--deep1),0 0 0 6px #fff}
 fieldset input:focus-visible+span{outline:3px solid #fff;outline-offset:9px}
+@property --turn{syntax:"<angle>";inherits:true;initial-value:0deg}
 @property --x{syntax:"<percentage>";inherits:true;initial-value:50%}
 .flip{--x:30%;position:relative;overflow:hidden;border-radius:12px;background:#0f172a;height:min(56vw,72vh,800px);min-height:420px;box-shadow:0 30px 70px rgb(4 20 32/.45)}
-.flip.ease{transition:--x .7s cubic-bezier(.3,.8,.3,1)}
+.flip.ease{transition:--x .9s cubic-bezier(.3,.8,.3,1),--turn .9s cubic-bezier(.3,.8,.3,1)}
 .flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .flip .yours{display:block;position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
 .flip .bar{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
-.flip .bar::after{content:"";position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306121e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6 3 12l6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/32px no-repeat;box-shadow:0 4px 18px rgb(0 0 0/.4)}
+.flip .wheel{inset:50% auto auto 50%;width:var(--w);height:var(--w);margin:calc(var(--w)/-2);max-width:none;object-fit:contain;rotate:var(--turn)}
+.flip .bar{--w:clamp(104px,11vw,136px);filter:drop-shadow(0 6px 10px rgb(0 0 0/.45))}
+.flip .bar::after{content:"";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306121e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6 3 12l6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/24px no-repeat;box-shadow:0 0 0 2px #3b2113}
 .flip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .flip:has(input:focus-visible){outline:3px solid #fff;outline-offset:4px}
 .ends{display:flex;justify-content:space-between;gap:24px;margin-top:16px;font-weight:600}.ends span:last-child{text-align:right}
@@ -177,7 +180,7 @@ footer li a{text-decoration:none;color:var(--soft)}footer li a:hover{color:#fff;
  footer .in{grid-template-columns:repeat(2,minmax(0,1fr))}
  dl div{grid-template-columns:90px minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.flip .wheel{rotate:none}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -227,8 +230,8 @@ footer li a{text-decoration:none;color:var(--soft)}footer li a:hover{color:#fff;
   <div class="flip" id="flip">
     <picture class="plain"><source media="(max-width:640px)" srcset="site/post-builtin-kitchen-phone.webp"><img src="site/post-builtin-kitchen-wide.webp" alt="A post titled We're open late on Thursdays, on StaticGhost's plain dark built-in page."></picture>
     <picture class="yours"><source media="(max-width:640px)" srcset="site/post-kitchen-phone.webp"><img src="site/post-kitchen-wide.webp" alt="The same post on the Harbor Lane Kitchen website: a green header with a loaf of bread, on cream paper."></picture>
-    <div class="bar" aria-hidden="true"></div>
-    <input type="range" id="mix" min="0" max="100" value="30" aria-label="How much of the built-in page to show">
+    <div class="bar" aria-hidden="true"><img class="wheel" src="site/wheel.svg" width="200" height="200" alt=""></div>
+    <input type="range" id="mix" min="0" max="100" step="any" value="30" aria-label="How much of the built-in page to show">
   </div>
   <div class="ends"><span>StaticGhost's built-in page</span><span id="who">Harbor Lane Kitchen's own page</span></div>
   <p class="fine">Real exports of a sample post. The three websites are made up.</p>
@@ -324,7 +327,11 @@ npm start</pre></div>
     picture.querySelector("img").src = `site/post-${name}-wide.webp`;
     return picture.querySelector("img").decode().catch(() => {});
   };
-  const setMix = v => { flip.style.setProperty("--x", v + "%"); mix.setAttribute("aria-valuetext", v + "% built-in page"); };
+  const setMix = v => {
+    flip.style.setProperty("--x", v + "%");
+    flip.style.setProperty("--turn", (v - 30) * 5 + "deg"); // the wheel rolls the way you pull
+    mix.setAttribute("aria-valuetext", Math.round(v) + "% built-in page");
+  };
   mix.addEventListener("input", () => { flip.classList.remove("ease"); setMix(mix.value); });
   $("sites").addEventListener("change", e => {
     const [name, look] = looks[e.target.value];
