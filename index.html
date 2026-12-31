@@ -1,790 +1,368 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
-  <link rel="shortcut icon" href="./src/favicon.ico" type="image/x-icon">
-  <link rel="icon" type="image/png" sizes="32x32" href="./src/favicon.png">
-  <meta name="description" content="StaticGhost: The ultimate local Ghost CMS compiler and static publisher. Built by Swapp Technologies LLC.">
-  
-  <title>StaticGhost - Local CMS & Zero-Cost Static Publisher</title>
-  
-  <!-- CSS Dependencies -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link href="https://fonts.googleapis.com/css?family=Barlow:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
-  
-  <style>
-    /* Swapp Technologies Design Theme Integration */
-    :root {
-      --primary: #149dcc;
-      --primary-hover: #0C607D;
-      --secondary: #55b4d4;
-      --dark-bg: #0b0f19;
-      --card-bg: #111827;
-      --card-border: #1f2937;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --warning-color: #ff9f1c;
-      --success-color: #10b981;
-    }
+<meta charset="UTF-8">
+<title>StaticGhost: write in Ghost, ship plain web pages</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="StaticGhost is a free, open source desktop app that turns a Ghost blog into plain web pages, inside your own website's design.">
+<link rel="canonical" href="https://staticghost.swapp.solutions/">
+<meta property="og:title" content="StaticGhost: write in Ghost, ship plain web pages">
+<meta property="og:description" content="A free, open source desktop app that turns a Ghost blog into plain web pages, inside your own website's design.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://staticghost.swapp.solutions/">
+<meta property="og:image" content="https://staticghost.swapp.solutions/site/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0f19">
+<link rel="icon" href="src/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="src/favicon.png">
+<link rel="preload" href="updates/fonts/barlow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(updates/fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(updates/fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(updates/fonts/barlow-latin-700-normal.woff2) format("woff2")}
+/* The page sinks from the night sky, through the sea, to the sea bed. */
+:root{color-scheme:dark;--night:#0b0f19;--sea:#2f95cb;--deep1:#1a6a98;--deep2:#124f74;--deep3:#0d3650;--deep4:#0b2234;--sky:#68c6e4;--ink:#06121e;--text:#f3f8fb;--soft:#cfe3ee;--accent:#00aced;--pad:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--night);color:var(--text);font:400 19px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(46px,7vw,104px);line-height:.96}
+h1 span{display:block}
+h2{font-size:clamp(36px,5vw,68px);line-height:1}
+h3{font-size:clamp(25px,2.4vw,34px);line-height:1.1}
+p{margin:0;max-width:36em}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+.band{padding:clamp(64px,8vw,128px) var(--pad)}
+.in{max-width:1280px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border:2px solid var(--accent);border-radius:999px;background:var(--accent);color:#000;font-weight:700;font-size:19px;line-height:1.1;text-decoration:none;transition:background .15s,border-color .15s,color .15s}
+.btn:hover{background:#fff;border-color:#fff}
+.btn.quiet{background:transparent;border-color:#fff;color:#fff}.btn.quiet:hover{background:#fff;color:#000}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
 
-    body {
-      font-family: 'Barlow', sans-serif;
-      background-color: var(--dark-bg);
-      color: var(--text-main);
-      padding-top: 80px; /* Offset for fixed navbar */
-      overflow-x: hidden;
-    }
+/* GitHub corner */
+.github-corner .octo-arm{transform-origin:130px 106px}
+.github-corner:hover .octo-arm,.github-corner:focus-visible .octo-arm{animation:octocat-wave 560ms ease-in-out}
+@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}
+@media(max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}
 
-    /* Navbar Styling (Swapp Tech Style + StaticGhost Branding) */
-    .navbar {
-      background-color: rgba(11, 15, 25, 0.95) !important;
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--card-border);
-      padding: 0.75rem 2rem;
-      transition: all 0.3s;
-    }
+/* Hero */
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:min(100svh,980px);background:var(--night);isolation:isolate}
+.stars{position:absolute;inset:0;z-index:-2;background:
+ radial-gradient(circle at 12% 22%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 34% 12%,#9fd8ee 0 2px,transparent 2.5px),radial-gradient(circle at 47% 30%,#fff 0 1px,transparent 1.5px),
+ radial-gradient(circle at 58% 9%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 68% 24%,#9fd8ee 0 1.5px,transparent 2px),radial-gradient(circle at 80% 12%,#fff 0 2px,transparent 2.5px),
+ radial-gradient(circle at 88% 38%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 6% 56%,#9fd8ee 0 1.5px,transparent 2px),radial-gradient(circle at 26% 68%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 95% 60%,#9fd8ee 0 1.5px,transparent 2px)}
+.top{display:flex;align-items:center;gap:8px 28px;padding:18px 110px 10px var(--pad);font-size:18px}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.top a:hover{text-decoration:underline}
+.name{gap:12px;margin-right:auto;font-weight:700;font-size:25px;letter-spacing:-.01em;line-height:1}
+.name small{display:block;margin-top:4px;font-size:14px;font-weight:600;letter-spacing:0;color:var(--sky)}
+.name img{width:56px}
+.scene{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:end;gap:2vw;padding:0 0 0 var(--pad)}
+.say{align-self:center;display:grid;gap:26px;padding:24px 0 clamp(130px,15vw,230px)}
+.say p{font-size:clamp(20px,1.7vw,25px);line-height:1.4;max-width:25em}
+.say .note{font-size:17px;color:var(--soft)}
+.ship{align-self:end;justify-self:center;width:min(100%,98vh);margin-bottom:clamp(20px,2.4vw,40px);transform-origin:50% 88%}
+.wave{position:absolute;left:0;bottom:-1px;width:200%;z-index:-1;display:block}
+.w1{height:clamp(110px,17vw,310px);fill:var(--sea)}
+.w2{height:clamp(34px,5vw,84px);fill:var(--deep1);z-index:1}
+@media(prefers-reduced-motion:no-preference){
+ .ship{animation:bob 6s ease-in-out infinite}.w1{animation:drift 22s linear infinite}.w2{animation:drift 14s linear infinite reverse}
+ @keyframes bob{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg) translateY(-8px)}}
+ @keyframes drift{to{transform:translateX(-50%)}}
+}
 
-    .navbar-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
+/* The slider */
+.try{background:linear-gradient(var(--deep1),var(--deep2))}
+.try .head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 5vw;align-items:end}
+fieldset{border:0;margin:clamp(28px,3.4vw,48px) 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+legend{float:left;margin-right:10px;font-weight:600}
+fieldset label{position:relative;cursor:pointer}
+fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset span{display:flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--b);background:var(--b);color:var(--f);font-weight:700}
+fieldset input:checked+span{box-shadow:0 0 0 3px var(--deep1),0 0 0 6px #fff}
+fieldset input:focus-visible+span{outline:3px solid #fff;outline-offset:9px}
+@property --x{syntax:"<percentage>";inherits:true;initial-value:50%}
+.flip{--x:30%;position:relative;overflow:hidden;border-radius:12px;background:#0f172a;height:min(56vw,72vh,800px);min-height:420px;box-shadow:0 30px 70px rgb(4 20 32/.45)}
+.flip.ease{transition:--x .7s cubic-bezier(.3,.8,.3,1)}
+.flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.flip .yours{display:block;position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.flip .bar{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.flip .bar::after{content:"";position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306121e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6 3 12l6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/32px no-repeat;box-shadow:0 4px 18px rgb(0 0 0/.4)}
+.flip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.flip:has(input:focus-visible){outline:3px solid #fff;outline-offset:4px}
+.ends{display:flex;justify-content:space-between;gap:24px;margin-top:16px;font-weight:600}.ends span:last-child{text-align:right}
+.fine{margin-top:10px;font-size:16px;color:var(--soft);max-width:none}
 
-    .navbar-logo img {
-      height: 2.8rem;
-      padding: 3px 5px;
-      background: #fff;
-      border-radius: 6px;
-      border: 1px solid var(--primary);
-    }
+/* The tour */
+.tour{background:linear-gradient(var(--deep2),var(--deep3))}
+.steps{list-style:none;margin:clamp(36px,5vw,72px) 0 0;padding:0;display:grid;gap:56px}
+.steps li{display:grid;gap:16px}
+.steps li img,.pane img{border-radius:12px;border:1px solid #2d6282}
+.steps li img{margin-top:10px}
+.pane{display:none}
+@media(min-width:900px){
+ .js .tourbody{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:5vw;margin-right:calc(-1*var(--pad))}
+ .js .pane{display:block;order:2;position:sticky;top:calc(50vh - 22vw);align-self:start;margin-top:clamp(36px,5vw,72px);height:44vw;max-height:80vh}
+ .js .pane img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:left top;border-radius:12px 0 0 12px;border-right:0;opacity:0;transition:opacity .35s}
+ .js .pane img.on{opacity:1}
+ .js .steps{gap:0}
+ .js .steps li{min-height:76vh;align-content:center;opacity:.55;transition:opacity .35s}
+ .js .steps li.on{opacity:1}
+ .js .steps li:last-child{min-height:44vw}
+ .js .steps li img{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+}
 
-    .navbar-caption-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      line-height: 1.1;
-    }
+/* The cargo */
+.cargo{background:var(--deep3);padding-bottom:0;overflow:hidden}
+.stack{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:clamp(36px,4.5vw,64px) clamp(0px,5vw,84px) 0;color:var(--ink)}
+.box{grid-column:span 2;padding:26px 28px 32px;border:5px solid var(--ink);background:var(--c,#d3dde2) repeating-linear-gradient(90deg,rgb(6 18 30/.11) 0 3px,transparent 3px 24px);font-size:18px;line-height:1.45}
+.box h3{margin-bottom:10px}
+.box.big{grid-column:span 4}.b2{--c:#68c6e4}.b3{--c:#fff}.b4{--c:#4badd8}
+.box label{display:block;margin:20px 0 6px;font-weight:700}
+.box input{width:100%;height:56px;padding:0 18px;border:3px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:600 20px Barlow,system-ui,sans-serif}
+.box input:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.box ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;min-height:196px;align-content:start}
+.box li{padding:9px 14px;background:var(--ink);color:#fff;border-radius:6px;line-height:1.3}.box li b{display:block}.box li small{font-size:16px;color:#c4dbe7}
+.hull{margin-top:6px;padding:clamp(34px,4.4vw,64px) 14vw clamp(56px,7vw,104px);background:var(--ink);font-weight:700;font-size:clamp(25px,3.2vw,46px);line-height:1.1;letter-spacing:-.02em;text-align:center;clip-path:polygon(0 0,100% 0,91% 100%,7% 100%)}
+.hull p{max-width:none;text-wrap:balance}
+.cargo .line{display:block;height:clamp(30px,4vw,64px);width:200%;margin-top:clamp(-44px,-3vw,-20px);position:relative;fill:var(--deep4)}
+.cargo.band{padding-inline:0}.cargo .in{padding-inline:var(--pad);max-width:calc(1280px + 2*var(--pad))}
 
-    .navbar-caption {
-      font-size: 2.45rem;
-      font-weight: 800;
-      color: #fff !important;
-      text-decoration: none !important;
-      letter-spacing: -0.01em;
-    }
+/* Proof */
+.proof{background:var(--deep4);padding-top:clamp(56px,6vw,96px)}
+.proof .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 6vw;align-items:center}
+.proof .pic{display:block;margin-left:calc(-1*var(--pad))}
+.proof .pic img{border-radius:0 12px 12px 0}
+.proof div{display:grid;gap:24px;justify-items:start}
+.news{background:var(--deep4);padding-top:0}
+.news ol{list-style:none;margin:36px 0 34px;padding:0;border-bottom:1px solid #2b4d63}
+.news li{display:grid;grid-template-columns:210px minmax(0,1fr) minmax(0,1.3fr);gap:8px 32px;padding:24px 0;border-top:1px solid #2b4d63}
+.news time{color:var(--sky);font-weight:600}.news h3{font-size:25px}
 
-    .navbar-subcaption {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #00aced;
-      margin-top: 1px;
-      margin-left: 3rem;
-      letter-spacing: 0.04em;
-      text-transform: none;
-      line-height: 1;
-    }
+/* Get it */
+.get{background:var(--night)}
+.get .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 6vw;align-items:start}
+.get .in>div{display:grid;gap:24px}
+.term{background:#02060b;border:1px solid #29435a;border-radius:12px;overflow:hidden}
+.term .bar2{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 20px;border-bottom:1px solid #29435a;font-weight:600}
+.term button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#fff;color:#000;font:700 17px Barlow,system-ui,sans-serif;cursor:pointer}.term button:hover{background:var(--sky)}
+pre{margin:0;padding:22px 20px;overflow-x:auto;font:15px/1.8 SFMono-Regular,Consolas,"JetBrains Mono",ui-monospace,Menlo,monospace;color:#d9eef8}
+dl{margin:0;display:grid}dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid #29435a}dt{font-weight:700}dd{margin:0;color:var(--soft)}
 
-    .navbar-subcaption .subcaption-highlight {
-      color: #00aced;
-    }
+footer{background:#06090f;padding:clamp(48px,6vw,88px) var(--pad) 40px}
+footer .in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+footer h2{font-size:clamp(30px,3vw,44px);margin-bottom:18px}footer h3{font-size:19px;letter-spacing:0;margin-bottom:6px}
+footer ul{list-style:none;margin:0;padding:0}footer li a,.mail a{display:inline-flex;align-items:center;min-height:44px}
+footer li a{text-decoration:none;color:var(--soft)}footer li a:hover{color:#fff;text-decoration:underline}
+.mail{display:grid;justify-items:start;font-size:21px;font-weight:600}
+.legal{grid-column:1/-1;border-top:1px solid #26394a;padding-top:26px;font-size:16px;color:#a9bfcc;display:grid;gap:8px}.legal p{max-width:62em}
 
-    .navbar-nav .nav-link {
-      color: var(--text-muted) !important;
-      font-weight: 500;
-      font-size: 0.95rem;
-      margin-left: 1.25rem;
-      transition: color 0.2s;
-    }
-
-    .navbar-nav .nav-link:hover {
-      color: #fff !important;
-    }
-
-    .nav-btn-download {
-      background: #5c88da;
-      color: #fff !important;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 0.55rem 1.25rem;
-      text-decoration: none !important;
-      margin-left: 1.25rem;
-      transition: background 0.2s;
-    }
-    .nav-btn-download:hover {
-      background: #4770be;
-    }
-
-    .nav-btn-docs {
-      background: transparent;
-      color: #cbd5e1 !important;
-      border: 1px solid #475569;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 0.55rem 1.25rem;
-      text-decoration: none !important;
-      margin-left: 0.75rem;
-      transition: all 0.2s;
-    }
-    .nav-btn-docs:hover {
-      background: rgba(71, 85, 105, 0.2);
-      border-color: #94a3b8;
-      color: #ffffff !important;
-    }
-
-    /* GitHub Corner SVG Styling & Wiggle Animation */
-    .github-corner .octo-arm {
-      transform-origin: 130px 106px;
-    }
-    .github-corner:hover .octo-arm {
-      animation: octocat-wave 560ms ease-in-out;
-    }
-    @keyframes octocat-wave {
-      0%, 100% { transform: rotate(0); }
-      20%, 60% { transform: rotate(-25deg); }
-      40%, 80% { transform: rotate(10deg); }
-    }
-    @media (max-width: 500px) {
-      .github-corner:hover .octo-arm { animation: none; }
-      .github-corner .octo-arm { animation: octocat-wave 560ms ease-in-out; transform-origin: 130px 106px; }
-    }
-
-    /* Hero Section */
-    .hero-section {
-      position: relative;
-      padding: 6rem 0;
-      background: radial-gradient(circle at 80% 20%, rgba(20, 157, 204, 0.15) 0%, transparent 60%);
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .hero-title {
-      font-size: 3.5rem;
-      font-weight: 800;
-      line-height: 1.15;
-      color: #fff;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-subtitle {
-      font-size: 1.25rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 2.5rem;
-    }
-
-    .btn-cta {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      padding: 0.85rem 2rem;
-      border-radius: 6px;
-      transition: all 0.2s;
-      border: none;
-    }
-
-    .btn-cta:hover {
-      background: var(--primary-hover);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary-cta {
-      background: transparent;
-      color: #fff;
-      font-weight: 700;
-      padding: 0.85rem 2rem;
-      border-radius: 6px;
-      border: 1px solid var(--card-border);
-      transition: all 0.2s;
-      margin-left: 1rem;
-    }
-
-    .btn-secondary-cta:hover {
-      background: rgba(255, 255, 255, 0.05);
-      color: #fff;
-    }
-
-    .hero-image-wrap img {
-      width: 100%;
-      border-radius: 12px;
-      border: 1px solid var(--card-border);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    /* Value Propositions / Grid */
-    .vps-section {
-      padding: 6rem 0;
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-
-    .section-tag {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--primary);
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-      display: block;
-    }
-
-    .section-title {
-      font-size: 2.25rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .vp-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      padding: 2.5rem;
-      border-radius: 10px;
-      height: 100%;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .vp-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--primary);
-    }
-
-    .vp-icon {
-      font-size: 2.5rem;
-      color: var(--primary);
-      margin-bottom: 1.5rem;
-      display: inline-block;
-    }
-
-    .vp-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 1rem;
-    }
-
-    .vp-desc {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    /* Features / Mode Section */
-    .features-section {
-      padding: 6rem 0;
-      background: rgba(17, 24, 39, 0.3);
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .feature-list {
-      list-style: none;
-      padding-left: 0;
-    }
-
-    .feature-list li {
-      position: relative;
-      padding-left: 1.75rem;
-      margin-bottom: 1rem;
-      font-size: 1.05rem;
-      color: var(--text-main);
-    }
-
-    .feature-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--success-color);
-      font-weight: 700;
-    }
-
-    /* Pricing & Contact Section (Swapp Tech Solutions Style Integration) */
-    .extPricingTables {
-      padding: 6rem 0;
-      background-color: var(--dark-bg);
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .extPricingTables .display-2 {
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .extPricingTables .display-5 {
-      font-size: 1.15rem;
-      color: var(--text-main);
-      line-height: 1.8;
-    }
-
-    .extPricingTables .display-7 {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-    }
-
-    .extPricingTables .table-wrap {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 3rem;
-      min-height: 380px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      height: 100%;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    .extPricingTables .table-purchase svg {
-      height: 3rem;
-      width: 3rem;
-      color: var(--primary);
-      margin-bottom: 1.5rem;
-    }
-
-    .extPricingTables .btn-border {
-      background: transparent;
-      border: 2px solid var(--warning-color);
-      color: var(--warning-color) !important;
-      font-weight: 700;
-      border-radius: 6px;
-      padding: 0.75rem 1.5rem;
-      transition: all 0.2s;
-    }
-
-    .extPricingTables .btn-border:hover {
-      background: var(--warning-color);
-      color: #fff !important;
-      text-decoration: none;
-    }
-
-    /* Social Column Wrap in pricing table */
-    .extPricingTables .soc {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      width: 100%;
-    }
-
-    .extPricingTables .soc a {
-      display: flex;
-      align-items: center;
-      padding: 1.1rem 2rem;
-      border-radius: 6px;
-      color: #fff !important;
-      text-decoration: none !important;
-      font-weight: 700;
-      transition: transform 0.2s, opacity 0.2s;
-      position: relative;
-      font-size: 1.05rem;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.15);
-    }
-
-    .extPricingTables .soc a:hover {
-      transform: translateY(-2px);
-      opacity: 0.95;
-      color: #fff !important;
-    }
-
-    .extPricingTables .soc-ico {
-      font-size: 1.35rem;
-      display: flex;
-      align-items: center;
-      position: absolute;
-      left: 2rem;
-    }
-
-    .extPricingTables .soc-text {
-      width: 100%;
-      text-align: center;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-    }
-
-    .fb-wrap { background: #3d6ea7; }
-    .tw-wrap { background: #00aced; }
-    .li-wrap { background: #1d6288; }
-    .c-wrap { background: #c13584; }
-    .insta-gradient {
-      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%) !important;
-    }
-
-    /* Footer Styling (Swapp Tech Style) */
-    .footer2 {
-      padding: 5rem 0 3rem 0;
-      background-color: var(--dark-bg);
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .footer2 .navbar-brand {
-      margin-bottom: 2rem;
-    }
-
-    .footer2 .navbar-logo img {
-      width: 150px;
-      height: auto;
-      padding: 0;
-      border-radius: 12px;
-      border: 1px solid var(--primary);
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
-    }
-
-    .footer2 h5.items a {
-      color: var(--text-muted) !important;
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: color 0.2s;
-      text-decoration: none;
-    }
-
-    .footer2 h5.items a:hover {
-      color: #fff !important;
-    }
-
-    .footer2 .form-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .footer2 .form-control {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      color: #fff;
-      border-radius: 6px;
-      padding: 0.75rem 1rem;
-      font-size: 0.9rem;
-    }
-
-    .footer2 .form-control::placeholder {
-      color: var(--text-muted);
-    }
-
-    .footer2 .btn-success {
-      background: var(--primary);
-      border: none;
-      border-radius: 6px;
-      padding: 0.75rem 1.25rem;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-
-    .footer2 .btn-success:hover {
-      background: var(--primary-hover);
-    }
-
-    .social-list {
-      display: flex;
-      justify-content: flex-end;
-      gap: 1.25rem;
-      padding: 1.5rem 0;
-    }
-
-    .soc-item a {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      width: 2.5rem;
-      height: 2.5rem;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      transition: all 0.2s;
-    }
-
-    .soc-item a:hover {
-      color: #fff;
-      border-color: var(--primary);
-      background: var(--primary);
-    }
-
-    .footer-copyright {
-      padding: 2rem 0;
-      background: var(--dark-bg);
-      border-top: 1px solid var(--card-border);
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-  </style>
+@media(max-width:899px){
+ .scene{grid-template-columns:minmax(0,1fr);padding-right:var(--pad);gap:0}
+ .hero{min-height:0}.say{padding:30px 0 0;gap:20px}.ship{width:min(100%,560px);margin:18px 0 clamp(26px,6vw,50px)}.w1{height:clamp(120px,37vw,230px)}
+ .try .head,.proof .in,.get .in{grid-template-columns:minmax(0,1fr)}
+ .box,.box.big{grid-column:span 3}.box.big{grid-column:1/-1}.box:last-child{grid-column:1/-1}.stack{margin-inline:0}
+ .proof .pic{margin-right:0}.news li{grid-template-columns:minmax(0,1fr)}
+ footer .in{grid-template-columns:repeat(3,minmax(0,1fr))}footer .in>div:first-child{grid-column:1/-1}
+}
+@media(max-width:899px){.stars{top:auto;height:38%}}
+@media(max-width:640px){
+ body{font-size:18px}
+ .top{flex-wrap:wrap;padding-right:var(--pad)}.name{width:calc(100% - 70px)}.top>a:not(.name){margin-right:6px}
+ .flip{height:auto;min-height:0;aspect-ratio:390/560}
+ .box,.box.big{grid-column:1/-1;padding:22px 20px 26px}.hull{padding-inline:12vw}
+ fieldset{gap:8px}legend{float:none;width:100%;margin-bottom:8px}fieldset span{padding:0 16px}
+ footer .in{grid-template-columns:repeat(2,minmax(0,1fr))}
+ dl div{grid-template-columns:90px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-  <!-- GitHub Corner Ribbon -->
-  <a href="https://github.com/Swapp-Technologies-LLC/staticGhost" class="github-corner" aria-label="View source on GitHub">
-    <svg width="80" height="80" class="github_svg" viewBox="0 0 250 250" style="fill:#5c88da; color:#fff; position: fixed; top: 0; border: 0; right: 0; z-index: 1050;" aria-hidden="true">
-      <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
-      <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
-      <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path>
-    </svg>
-  </a>
+<!-- GitHub corner: keep. Drawing by Tim Holman, MIT License, Copyright (c) Tim Holman, https://github.com/tholman/github-corners -->
+<a href="https://github.com/Swapp-Technologies-LLC/staticGhost" class="github-corner" aria-label="View source on GitHub">
+  <svg width="80" height="80" class="github_svg" viewBox="0 0 250 250" style="fill:#5c88da; color:#fff; position: fixed; top: 0; border: 0; right: 0; z-index: 1050;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+    <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+    <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path>
+  </svg>
+</a>
 
-  <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-    <div class="container-fluid">
-      <div class="navbar-brand">
-        <span class="navbar-logo">
-          <a href="#">
-            <img src="./src/SVG/Just%20Icon.svg" alt="StaticGhost Logo">
-          </a>
-        </span>
-        <div class="navbar-caption-wrap">
-          <a class="navbar-caption" href="#">StaticGhost</a>
-          <span class="navbar-subcaption">by <span class="subcaption-highlight">Swapp Technologies LLC</span></span>
-        </div>
-      </div>
-      
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav ml-auto align-items-center" style="margin-right: 5rem;">
-          <li class="nav-item">
-            <a class="nav-link" href="https://www.swapp.solutions">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="https://www.swapp.solutions/Case_Studies.html">Case Studies</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="https://www.swapp.solutions/FAQs.html">FAQs</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#extPricingTables9-7p">Contact Us</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-btn-download" href="https://github.com/Swapp-Technologies-LLC/staticGhost/releases">Download Now</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-btn-docs" href="https://github.com/Swapp-Technologies-LLC/staticGhost#readme">Documentation</a>
-          </li>
-        </ul>
-      </div>
-    </div>
+<div class="hero">
+  <div class="stars" aria-hidden="true"></div>
+  <nav class="top" aria-label="Main">
+    <a class="name" href="#"><img src="site/ship.svg" width="957" height="783" alt=""><span>StaticGhost<small>by Swapp Technologies LLC</small></span></a>
+    <a href="#how">How it works</a>
+    <a href="updates/">What's new</a>
+    <a href="https://github.com/Swapp-Technologies-LLC/staticGhost#readme">Docs</a>
   </nav>
-
-  <!-- HERO SECTION -->
-  <section class="hero-section">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-6 mb-5 mb-lg-0">
-          <span class="section-tag">Product Release</span>
-          <h1 class="hero-title">Ghost CMS power.<br>Zero hosting bills.</h1>
-          <p class="hero-subtitle">Publish Ghost blogs for free on GitHub Pages, Netlify, or Vercel without losing your custom website's design, layout, or logos.</p>
-          <div class="d-flex align-items-center">
-            <a href="https://github.com/Swapp-Technologies-LLC/staticGhost" class="btn btn-cta">Get Started on GitHub</a>
-            <a href="#vps" class="btn btn-secondary-cta">Explore Features</a>
-          </div>
-        </div>
-        <div class="col-lg-6 hero-image-wrap text-center">
-          <img src="./src/logo.jpg" alt="StaticGhost Preview" style="max-width: 420px; border-radius: 20px;">
-        </div>
-      </div>
+  <header class="scene">
+    <div class="say">
+      <h1><span>Write in Ghost.</span> <span>Ship plain web pages.</span></h1>
+      <p>StaticGhost is a free desktop app that turns your Ghost blog into web pages, in your own website's design.</p>
+      <div class="btns"><a class="btn" href="https://github.com/Swapp-Technologies-LLC/staticGhost">Get Started on GitHub</a><a class="btn quiet" href="#try">Try the slider</a></div>
+      <p class="note">There is no installer yet. You run it from the source code.</p>
     </div>
-  </section>
+    <img class="ship" src="site/ship.svg" width="957" height="783" fetchpriority="high" alt="A smiling ghost riding on a blue container ship.">
+  </header>
+  <svg class="wave w1" viewBox="0 0 2400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60c150-50 450-50 600 0s450 50 600 0 450-50 600 0 450 50 600 0v140H0z"/></svg>
+  <svg class="wave w2" viewBox="0 0 2400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c100-34 300-34 400 0s300 34 400 0 300-34 400 0 300 34 400 0 300-34 400 0 300 34 400 0v50H0z"/></svg>
+</div>
 
-  <!-- VALUE PROPOSITIONS -->
-  <section class="vps-section" id="vps">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Value Propositions</span>
-        <h2 class="section-title">Why Use StaticGhost?</h2>
-      </div>
-      <div class="row">
-        <div class="col-lg-4 col-md-6 mb-4">
-          <div class="vp-card">
-            <span class="vp-icon">💰</span>
-            <h3 class="vp-title">$0/Month Hosting Bills</h3>
-            <p class="vp-desc">Stop paying monthly server fees for blog hosting. Export Ghost posts to static HTML and host them for free on GitHub Pages, Netlify, or Cloudflare Pages.</p>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6 mb-4">
-          <div class="vp-card">
-            <span class="vp-icon">🎨</span>
-            <h3 class="vp-title">Seamless Design Ingestion</h3>
-            <p class="vp-desc">No more mismatched blogs! Ingest your main website’s exact header, footer, logo, and CSS so your blog feels like a natural extension of your brand.</p>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6 mb-4">
-          <div class="vp-card">
-            <span class="vp-icon">🛡️</span>
-            <h3 class="vp-title">Attack-Surface Reduction</h3>
-            <p class="vp-desc">Static HTML pages run no server-side application or database, so there is no query layer to exploit or exhaust. Your pages are served straight from your host’s CDN, which stands up to traffic spikes far better than database-backed rendering.</p>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
-          <div class="vp-card">
-            <span class="vp-icon">💸</span>
-            <h3 class="vp-title">Affiliate Link Auto-Tagging</h3>
-            <p class="vp-desc">Automatically tag product links with rel="sponsored nofollow noopener" to follow Google’s search guidelines, and insert a visible affiliate disclosure banner on posts that use them. You remain responsible for meeting your affiliate programme’s own disclosure rules.</p>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
-          <div class="vp-card">
-            <span class="vp-icon">📂</span>
-            <h3 class="vp-title">Multi-Project Profiles</h3>
-            <p class="vp-desc">Manage ten client or project blogs from one desktop app. Each project gets its own Docker container, persistent volume, custom layout, and target repository.</p>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
-          <div class="vp-card">
-            <span class="vp-icon">🔍</span>
-            <h3 class="vp-title">Zero-Server Static Search</h3>
-            <p class="vp-desc">Pagefind integration builds an instant, client-side search index during export. Readers search posts in sub-milliseconds without external server requirements.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<main>
+<section class="band try" id="try" aria-labelledby="h-try"><div class="in">
+  <div class="head">
+    <h2 id="h-try">One post. Your website's look.</h2>
+    <p>Give StaticGhost a page from your website, and every post comes out inside it. Pick a site, then drag across the picture.</p>
+  </div>
+  <fieldset id="sites">
+    <legend>Whose website?</legend>
+    <label style="--b:#214332;--f:#fbf6ec"><input type="radio" name="site" id="s-kitchen" value="kitchen" checked><span>Harbor Lane Kitchen</span></label>
+    <label style="--b:#ffd21f;--f:#111"><input type="radio" name="site" id="s-bikes" value="bikes"><span>Spoke Street Bikes</span></label>
+    <label style="--b:#c81d4e;--f:#fff"><input type="radio" name="site" id="s-library" value="library"><span>Little Owl Library</span></label>
+  </fieldset>
+  <div class="flip" id="flip">
+    <picture class="plain"><source media="(max-width:640px)" srcset="site/post-builtin-kitchen-phone.webp"><img src="site/post-builtin-kitchen-wide.webp" alt="A post titled We're open late on Thursdays, on StaticGhost's plain dark built-in page."></picture>
+    <picture class="yours"><source media="(max-width:640px)" srcset="site/post-kitchen-phone.webp"><img src="site/post-kitchen-wide.webp" alt="The same post on the Harbor Lane Kitchen website: a green header with a loaf of bread, on cream paper."></picture>
+    <div class="bar" aria-hidden="true"></div>
+    <input type="range" id="mix" min="0" max="100" value="30" aria-label="How much of the built-in page to show">
+  </div>
+  <div class="ends"><span>StaticGhost's built-in page</span><span id="who">Harbor Lane Kitchen's own page</span></div>
+  <p class="fine">Real exports of a sample post. The three websites are made up.</p>
+</div></section>
 
-  <!-- FEATURES / MODES -->
-  <section class="features-section">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-6 mb-5 mb-lg-0">
-          <h2 class="section-title mb-4">Two Powerful Modes. One Interface.</h2>
-          <p class="text-muted mb-4">StaticGhost packages the entire local-to-static lifecycle into a desktop application built with Electron, Node.js, and Docker.</p>
-          <ul class="feature-list">
-            <li><strong>Mode A - Dynamic Docker</strong>: isolated containers, dedicated ports, and persistent volumes per blog profile running locally.</li>
-            <li><strong>Mode B - Static HTML Exporter</strong>: pure HTML/CSS output with zero server overhead ready to publish to Git.</li>
-            <li><strong>Build-Time AES-256 Encryption</strong>: Protect private posts securely without server session cookies or database lookups.</li>
-            <li><strong>Giscus GitHub Comments</strong>: Free, secure, zero-database commenting threads integrated with GitHub Discussions.</li>
-            <li><strong>Automated RSS & Sitemap XML</strong>: Instant sitemaps and feed reader indexing generated right out of the box.</li>
-          </ul>
-        </div>
-        <div class="col-lg-6 text-center">
-          <div style="background: rgba(30, 41, 59, 0.4); border: 1px solid var(--card-border); border-radius: 12px; padding: 2.5rem; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.4);">
-            <h4 style="color:#fff; font-weight: 700; margin-bottom: 1rem; font-size: 1.1rem; text-transform: uppercase; color: var(--secondary);">✨ Giving Back to Open Source</h4>
-            <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">We strongly believe in supporting the open-source ecosystem that makes this tool possible.</p>
-            <p style="font-size: 0.95rem; line-height: 1.6; font-style: italic; color: #fff; border-left: 2px solid var(--primary); padding-left: 1rem; margin-bottom: 0;">"We actively contribute 20% of all sponsorship and donation funds received via GitHub Sponsors, Open Collective, and Buy Me a Coffee back to the Ghost Foundation, Electron, Pagefind, and our core open-source dependency maintainers."</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="band tour" id="how" aria-labelledby="h-how"><div class="in">
+  <h2 id="h-how">How it works</h2>
+  <div class="tourbody">
+    <div class="pane" aria-hidden="true"></div>
+    <ol class="steps">
+      <li><h3>Write in Ghost, on your own computer</h3><p>StaticGhost starts Ghost for you in Docker. You write in the normal Ghost editor, and nobody else sees it. Each blog is its own project, so they never mix.</p>
+        <img src="site/app-write.webp" width="1440" height="900" loading="lazy" alt="StaticGhost's Local Ghost screen for a sample project, with its container name, port and storage, and a button that starts Ghost."></li>
+      <li><h3>Wrap it in your design</h3><p>Paste in a page from your website and mark where the post goes. Your header, footer, fonts and colors stay yours. Post types can have their own page, such as a photo gallery.</p>
+        <img src="site/app-design.webp" width="1440" height="900" loading="lazy" alt="StaticGhost's design screen, with one HTML layout for the blog's front page and one for its posts."></li>
+      <li><h3>Export, and put it online</h3><p>One button writes a folder of plain web pages. Host it on GitHub Pages, Netlify or Cloudflare Pages, which all have free plans, or on any other static host.</p>
+        <img src="site/app-export.webp" width="1440" height="900" loading="lazy" alt="StaticGhost's export screen after an export, with a message that six posts were exported."></li>
+    </ol>
+  </div>
+</div></section>
 
-  <!-- PRICING & CONTACT SECTION (Swapp Tech Layout) -->
-  <section class="extPricingTables cid-sj7KgKIE2H" id="extPricingTables9-7p">
-      <div class="container-fluid">
-          <h2 class="mbr-fonts-style mbr-section-title align-center mbr-light display-2 text-center"><strong>Work</strong> on a <strong>Solution</strong> with <strong>Swapp</strong></h2>
-          <h3 class="mbr-fonts-style mbr-section-subtitle align-center mbr-light pt-2 display-7 text-center">You can contact us in multiple ways!</h3>
-          <br>
-          <div class="row text-center justify-content-center">
-              <div class="col-xl-6 col-lg-6 col-md-6 col-12 mb-4 mb-md-0">
-                  <div class="table-wrap">
-                      <br>
-                      <div class="table-purchase">
-                          <svg class="svg-inline--fa fa-phone align-center amp-iconfont ico-color" data-prefix="fas" data-icon="phone" role="img" viewBox="0 0 512 512" aria-hidden="true" data-fa-i2svg=""><path fill="currentColor" d="M160.2 25C152.3 6.1 131.7-3.9 112.1 1.4l-5.5 1.5c-64.6 17.6-119.8 80.2-103.7 156.4 37.1 175 174.8 312.7 349.8 349.8 76.3 16.2 138.8-39.1 156.4-103.7l1.5-5.5c5.4-19.7-4.7-40.3-23.5-48.1l-97.3-40.5c-16.5-6.9-35.6-2.1-47 11.8l-38.6 47.2C233.9 335.4 177.3 277 144.8 205.3L189 169.3c13.9-11.3 18.6-30.4 11.8-47L160.2 25z"></path></svg>
-                          <br>
-                          <h1 class="table-pricing mbr-fonts-style display-2"><strong>Contact Swapp</strong><strong><br></strong></h1>
-                      </div>
-                      <div class="card-box">
-                          <br>
-                          <p class="mbr-text mbr-fonts-style align-center display-5">Email: <a href="mailto:contact@swapp.solutions">contact@swapp.solutions</a><br>Office: <a href="tel:+1 (443) 312-9832">+1 (443) 312-9832</a></p>
-                      </div>
-                      <br>
-                      <div class="mbr-section-btn text-center pb-4"><a href="mailto:contact@swapp.solutions" class="btn-border btn btn-bgr btn-warning display-4">Send a Message Via Email</a></div>
-                  </div>
-              </div>
-              <div class="col-xl-6 col-lg-6 col-md-6 col-12">
-                  <div class="table-wrap">
-                      <div class="soc">
-                      <a href="https://www.facebook.com/swappTech/" class="fb-wrap">
-                          <div class="soc-ico">
-                              <i class="fab fa-facebook-f"></i>
-                          </div>
-                          <span class="soc-text">Facebook</span>
-                      </a>
-                      <a href="https://twitter.com/SwappTechLLC" class="tw-wrap">
-                          <div class="soc-ico">
-                              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="vertical-align: middle;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                          </div>
-                          <span class="soc-text">Twitter</span>
-                      </a>
-                      <a href="https://www.linkedin.com/company/swapp-technologies-llc/" class="li-wrap">
-                          <div class="soc-ico">
-                              <i class="fab fa-linkedin-in"></i>
-                          </div>
-                          <span class="soc-text">Linkedin</span>
-                      </a>
-                      <a href="https://www.instagram.com/swapp_tech_llc/" class="c-wrap insta-gradient">
-                          <div class="soc-ico">
-                              <i class="fab fa-instagram"></i>
-                          </div>
-                          <span class="soc-text">Instagram</span>
-                      </a>
-                  </div>
-                  </div>
-              </div>
-          </div>
-      </div>
-  </section>
+<section class="band cargo" aria-labelledby="h-cargo"><div class="in">
+  <h2 id="h-cargo">Packed into every export</h2>
+  <div class="stack">
+    <div class="box big b3"><h3>A search box</h3><p>Readers can search titles, summaries and tags. It runs in their browser, so there is no search service to pay for.</p>
+      <label for="q">Try it on six sample posts</label><input type="search" id="q" value="bread" autocomplete="off" spellcheck="false">
+      <ul id="hits" aria-live="polite"></ul></div>
+    <div class="box b2"><h3>Feed and sitemap</h3><p>An RSS feed for readers who follow blogs, and a sitemap for search engines. Both are rebuilt each time you export.</p></div>
+    <div class="box"><h3>Your pictures</h3><p>Pictures you upload to Ghost are copied into the export, and links between your posts point at the new pages.</p></div>
+    <div class="box b4"><h3>Affiliate labels</h3><p>Affiliate links are marked for Google, and posts that have them get a visible notice. You still answer for your own disclosure rules.</p></div>
+    <div class="box b2"><h3>Every post</h3><p>Blogs with more than 100 posts export in full. If StaticGhost can't read your blog, it stops and tells you.</p></div>
+  </div>
+  <div class="hull"><p>No database and no login page on your public site.</p></div>
+</div>
+<svg class="line" viewBox="0 0 2400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c100-34 300-34 400 0s300 34 400 0 300-34 400 0 300 34 400 0 300-34 400 0 300 34 400 0v50H0z"/></svg>
+</section>
 
-  <!-- FOOTER 1 (Swapp Tech Style) -->
-  <section class="footer2" id="footer003-8g">
-      <div class="container">
-          <div class="row justify-content-center align-items-center">
-              <div class="col-12 col-lg-4 col-md-12 align-left mb-4 mb-lg-0">
-                  <div class="navbar-brand">
-                      <span class="navbar-logo">
-                          <img src="./src/logo.jpg" alt="StaticGhost Logo" style="width: 150px; height: auto; border-radius: 12px;">
-                      </span>
-                  </div>
-              </div>
-              <div class="col-12 col-lg-4 col-md-6 align-left mb-4 mb-lg-0">
-                  <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="https://www.swapp.solutions/FAQs.html" class="text-primary">Frequently Asked Questions</a></h5>
-                  <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="#extPricingTables9-7p" class="text-primary">Contact Us</a></h5>
-                  <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="https://github.com/Swapp-Technologies-LLC/staticGhost" class="text-primary">GitHub Code Repository</a></h5>
-                  <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="/updates/" class="text-primary">What's new</a></h5>
-                  <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="https://www.swapp.solutions/Case_Studies.html" class="text-primary">Case Studies</a></h5>
-              </div>
-              <div class="col-12 col-lg-4 col-md-12">
-                  <h5 class="mbr-fonts-style align-left form-title mbr-semibold pb-3 display-4">Sign up for our Newsletter</h5>
-                  <form action="mailto:contact@swapp.solutions" method="POST" enctype="text/plain">
-                      <div class="form-row align-items-center">
-                          <div class="col form-group m-0">
-                              <input type="email" name="email" placeholder="Email" class="form-control" required="required">
-                          </div>
-                          <div class="col-auto">
-                              <button type="submit" class="btn btn-success px-4">✓</button>
-                          </div>
-                      </div>
-                  </form>
-              </div>
-          </div>
-      </div>
-  </section>
+<section class="band proof" aria-labelledby="h-proof"><div class="in">
+  <a class="pic" href="https://blog.swapp.solutions/"><img src="site/blog.webp" width="1600" height="1000" loading="lazy" alt="The Swapp Tech Blog: a bright blue page with a large headline and a search box."></a>
+  <div><h2 id="h-proof">We publish our own sites with it.</h2><p>The Swapp Tech Blog is written in Ghost and exported with StaticGhost. The bright blue design is ours, not the app's.</p><a class="btn quiet" href="https://blog.swapp.solutions/">Visit the blog</a></div>
+</div></section>
 
-  <!-- SOCIAL LIST FOOTER -->
-  <section class="footer-copyright">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-md-6 text-md-left text-center mb-3 mb-md-0">
-          <p class="m-0">© Copyright 2026 Swapp Technologies LLC - All Rights Reserved</p>
-          <p class="m-0 mt-1" style="font-size: 0.8rem; color: var(--text-muted);">StaticGhost is an independent project by Swapp Technologies LLC and is not affiliated with or endorsed by the Ghost Foundation. Ghost is a trademark of the Ghost Foundation.</p>
-        </div>
-        <div class="col-md-6 text-md-right text-center">
-          <div class="d-inline-flex gap-3">
-            <a href="https://www.instagram.com/swapp_tech_llc/" target="_blank" style="color: var(--text-muted); margin-left: 1rem;"><i class="fab fa-instagram"></i> Instagram</a>
-            <a href="https://www.linkedin.com/company/swapp-technologies-llc/" target="_blank" style="color: var(--text-muted); margin-left: 1rem;"><i class="fab fa-linkedin"></i> LinkedIn</a>
-            <a href="https://www.facebook.com/swappTech/" target="_blank" style="color: var(--text-muted); margin-left: 1rem;"><i class="fab fa-facebook"></i> Facebook</a>
-            <a href="https://twitter.com/SwappTechLLC" target="_blank" style="color: var(--text-muted); margin-left: 1rem;"><i class="fab fa-twitter"></i> Twitter</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="band news" aria-labelledby="h-news"><div class="in">
+  <h2 id="h-news">What's new</h2>
+  <!-- The three newest entries of updates/entries.json. -->
+  <ol>
+    <li><time datetime="2026-12-29">December 29, 2026</time><h3>A sharper logo</h3><p>The StaticGhost logo and icon now show the Swapp mark correctly, on this site and in the app.</p></li>
+    <li><time datetime="2026-12-25">December 25, 2026</time><h3>Ghost 6, and blogs with more than 100 posts</h3><p>New projects now run Ghost 6. A Ghost 5 blog can move with one button: StaticGhost upgrades a copy and keeps the original.</p></li>
+    <li><time datetime="2026-12-23">December 23, 2026</time><h3>Pictures and links that work for your readers</h3><p>Pictures you upload to Ghost are now copied into the export, and links between your posts point at the exported pages.</p></li>
+  </ol>
+  <a class="btn quiet" href="updates/">See all updates</a>
+</div></section>
 
-  <!-- JS Dependencies -->
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
+<section class="band get" id="get" aria-labelledby="h-get"><div class="in">
+  <div>
+    <h2 id="h-get">Run it today</h2>
+    <p>StaticGhost is free and open source under the AGPL-3.0 license. A Windows installer comes next. Until then, four commands start it from the source code.</p>
+    <div class="btns"><a class="btn" href="https://github.com/Swapp-Technologies-LLC/staticGhost">View the code</a><a class="btn quiet" href="https://github.com/Swapp-Technologies-LLC/staticGhost#readme">Read the docs</a></div>
+  </div>
+  <div>
+    <div class="term"><div class="bar2"><span>Terminal</span><button type="button" id="copy">Copy</button></div>
+<pre id="cmd" tabindex="0">git clone https://github.com/Swapp-Technologies-LLC/staticGhost.git
+cd staticGhost
+npm install
+npm start</pre></div>
+    <dl><div><dt>Node.js</dt><dd>Starts the app.</dd></div><div><dt>Docker</dt><dd>Runs Ghost on your computer.</dd></div><div><dt>Git</dt><dd>Gets the code, and publishes to GitHub Pages.</dd></div></dl>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="in">
+  <div><h2>Work on a solution with Swapp</h2><p class="mail"><a href="mailto:contact@swapp.solutions">contact@swapp.solutions</a><a href="tel:+14433129832">+1 (443) 312-9832</a></p></div>
+  <div><h3>StaticGhost</h3><ul><li><a href="updates/">What's new</a></li><li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost">Source code</a></li><li><a href="https://github.com/Swapp-Technologies-LLC/staticGhost#readme">Docs</a></li></ul></div>
+  <div><h3>Swapp</h3><ul><li><a href="https://www.swapp.solutions">Home</a></li><li><a href="https://www.swapp.solutions/Case_Studies.html">Case Studies</a></li><li><a href="https://www.swapp.solutions/FAQs.html">FAQs</a></li></ul></div>
+  <div><h3>Follow</h3><ul><li><a href="https://www.instagram.com/swapp_tech_llc/">Instagram</a></li><li><a href="https://www.linkedin.com/company/swapp-technologies-llc/">LinkedIn</a></li><li><a href="https://www.facebook.com/swappTech/">Facebook</a></li><li><a href="https://twitter.com/SwappTechLLC">X</a></li></ul></div>
+  <div class="legal"><p>© 2026 Swapp Technologies LLC. All rights reserved.</p><p>StaticGhost is an independent project by Swapp Technologies LLC and is not affiliated with or endorsed by the Ghost Foundation. Ghost is a trademark of the Ghost Foundation.</p></div>
+</div></footer>
+
+<script src="site/sample-search-index.js"></script><!-- written by StaticGhost's own exporter from six sample posts -->
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  // Slider: the same post on the built-in page and on a website's own page.
+  const looks = {
+    kitchen: ["Harbor Lane Kitchen", "a green header with a loaf of bread, on cream paper"],
+    bikes: ["Spoke Street Bikes", "heavy black type and a bicycle wheel on yellow"],
+    library: ["Little Owl Library", "a red header with a yellow owl, on pink"]
+  };
+  const flip = $("flip"), mix = $("mix");
+  const plain = flip.querySelector(".plain"), yours = flip.querySelector(".yours"), pic = yours.querySelector("img");
+  const load = (picture, name) => {
+    picture.querySelector("source").srcset = `site/post-${name}-phone.webp`;
+    picture.querySelector("img").src = `site/post-${name}-wide.webp`;
+    return picture.querySelector("img").decode().catch(() => {});
+  };
+  const setMix = v => { flip.style.setProperty("--x", v + "%"); mix.setAttribute("aria-valuetext", v + "% built-in page"); };
+  mix.addEventListener("input", () => { flip.classList.remove("ease"); setMix(mix.value); });
+  $("sites").addEventListener("change", e => {
+    const [name, look] = looks[e.target.value];
+    const ready = [load(plain, "builtin-" + e.target.value), load(yours, e.target.value)];
+    pic.alt = `The same post on the ${name} website: ${look}.`;
+    $("who").textContent = `${name}'s own page`;
+    flip.classList.remove("ease"); setMix(100);
+    Promise.all(ready).then(() => requestAnimationFrame(() => { flip.classList.add("ease"); mix.value = 22; setMix(22); }));
+  });
+  setMix(30);
+
+  // Tour: the picture beside the steps follows the step in the middle of the window.
+  const pane = document.querySelector(".pane"), steps = [...document.querySelectorAll(".steps li")];
+  if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+    steps.forEach(s => { const c = s.querySelector("img").cloneNode(); c.alt = ""; pane.append(c); });
+    const show = i => { steps.forEach((s, n) => s.classList.toggle("on", n === i)); [...pane.children].forEach((c, n) => c.classList.toggle("on", n === i)); };
+    show(0);
+    // Runs when a step crosses the middle line. Position decides, so scrolling back up is right too.
+    const watch = new IntersectionObserver(() => show(Math.max(0, steps.findLastIndex(s => s.getBoundingClientRect().top <= innerHeight / 2))), { rootMargin: "-50% 0px -50% 0px" });
+    steps.forEach(s => watch.observe(s));
+  }
+
+  // Search: performSearch() and the index come from the exported sample blog.
+  const row = (title, text) => { const li = document.createElement("li"), b = document.createElement("b"), s = document.createElement("small"); b.textContent = title; s.textContent = text; li.append(b, s); return li; };
+  const find = () => {
+    const q = $("q").value, hits = q.trim() ? performSearch(q.trim()) : window.SEARCH_INDEX;
+    $("hits").replaceChildren(...(hits.length ? hits.slice(0, 3).map(p => row(p.title, p.excerpt)) : [row("No posts match", "Try soup, bread or class.")]));
+  };
+  $("q").addEventListener("input", find); find();
+
+  $("copy").addEventListener("click", async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText($("cmd").textContent); } catch { ok = false; getSelection().selectAllChildren($("cmd")); }
+    $("copy").textContent = ok ? "Copied" : "Selected";
+    setTimeout(() => $("copy").textContent = "Copy", 2000);
+  });
+}
+</script>
 </body>
 </html>
