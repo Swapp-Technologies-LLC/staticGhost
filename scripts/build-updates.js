@@ -63,7 +63,7 @@ const html = `<!DOCTYPE html>
 ${draft ? '<meta name="claude:search" content="Updates page for StaticGhost, a desktop app that runs a Ghost blog locally and exports it as static HTML. Each dated entry says what changed in plain words, then lists the public commits behind it with links to GitHub. Dark page. Also known as a changelog or release notes.">\n' : ''}<meta name="viewport" content="width=device-width, initial-scale=1">
 ${draft ? '<meta name="robots" content="noindex">' : '<link rel="canonical" href="https://staticghost.swapp.solutions/updates/">'}
 <meta name="description" content="What changed in StaticGhost, in plain words, with the commits behind each change.">
-<link rel="icon" type="image/png" href="staticghost-icon.png">
+<link rel="icon" type="image/png" href="../src/favicon.png">
 <style>
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
